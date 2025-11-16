@@ -1,0 +1,193 @@
+@extends('layouts.admin')
+
+@section('title', 'Detail Kategori')
+
+@section('page-title', 'Detail Kategori')
+
+@section('styles')
+<style>
+    .info-item {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    .info-label {
+        font-weight: 600;
+        color: #667eea;
+        min-width: 120px;
+    }
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .photo-item {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+    .photo-item:hover {
+        transform: translateY(-5px);
+    }
+    .photo-item img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+    .photo-info {
+        padding: 10px;
+        background: white;
+    }
+</style>
+@endsection
+
+@section('content')
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3 class="mb-0">
+                                <i class="fas fa-tag me-2"></i>
+                                Detail Kategori
+                            </h3>
+                            <div>
+                                <a href="{{ route('kategoris.edit', $kategori->id) }}" 
+                                   class="btn btn-warning btn-sm me-2">
+                                    <i class="fas fa-edit me-1"></i>
+                                    Edit
+                                </a>
+                                <a href="{{ route('kategoris.index') }}" 
+                                   class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-arrow-left me-1"></i>
+                                    Kembali
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-item d-flex">
+                            <span class="info-label">Nama Kategori:</span>
+                            <span class="ms-3 fw-bold">{{ $kategori->nama }}</span>
+                        </div>
+                        
+                        <div class="info-item d-flex">
+                            <span class="info-label">Deskripsi:</span>
+                            <span class="ms-3">
+                                @if($kategori->deskripsi)
+                                    {{ $kategori->deskripsi }}
+                                @else
+                                    <span class="text-muted">Tidak ada deskripsi</span>
+                                @endif
+                            </span>
+                        </div>
+                        
+                        <div class="info-item d-flex">
+                            <span class="info-label">Jumlah Foto:</span>
+                            <span class="ms-3">
+                                <span class="badge bg-info fs-6">
+                                    {{ $kategori->fotos->count() }} foto
+                                </span>
+                            </span>
+                        </div>
+                        
+                        <div class="info-item d-flex">
+                            <span class="info-label">Tanggal Dibuat:</span>
+                            <span class="ms-3">{{ $kategori->created_at->format('d/m/Y H:i') }}</span>
+                        </div>
+                        
+                        <div class="info-item d-flex">
+                            <span class="info-label">Terakhir Diupdate:</span>
+                            <span class="ms-3">{{ $kategori->updated_at->format('d/m/Y H:i') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cog me-2"></i>
+                            Aksi
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{{ route('kategoris.edit', $kategori->id) }}" 
+                               class="btn btn-warning">
+                                <i class="fas fa-edit me-2"></i>
+                                Edit Kategori
+                            </a>
+                            
+                            <form action="{{ route('kategoris.destroy', $kategori->id) }}" 
+                                  method="POST" 
+                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori ini? Semua foto dalam kategori ini akan terpengaruh.')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger w-100">
+                                    <i class="fas fa-trash me-2"></i>
+                                    Hapus Kategori
+                                </button>
+                            </form>
+                            
+                            <a href="{{ route('kategoris.index') }}" 
+                               class="btn btn-secondary">
+                                <i class="fas fa-list me-2"></i>
+                                Lihat Semua Kategori
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if($kategori->fotos->count() > 0)
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-images me-2"></i>
+                        Foto dalam Kategori Ini
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="photo-grid">
+                        @foreach($kategori->fotos as $foto)
+                            <div class="photo-item">
+                                @if($foto->file)
+                                    <img src="{{ $foto->image_url }}" 
+                                         alt="{{ $foto->judul ?? 'Foto' }}"
+                                         class="img-fluid">
+                                @else
+                                    <div class="bg-light d-flex align-items-center justify-content-center" 
+                                         style="height: 150px;">
+                                        <i class="fas fa-image fa-3x text-muted"></i>
+                                    </div>
+                                @endif
+                                <div class="photo-info">
+                                    <h6 class="mb-1">{{ $foto->judul ?? 'Tanpa Judul' }}</h6>
+                                    <small class="text-muted">
+                                        {{ $foto->created_at->format('d/m/Y') }}
+                                    </small>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        @else
+            <div class="card mt-4">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">Belum ada foto</h5>
+                    <p class="text-muted">Kategori ini belum memiliki foto</p>
+                </div>
+            </div>
+        @endif
+    </div>
+
+@endsection 

@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Force transparent background for all inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    background-color: transparent !important;
+    color: white !important;
+}
+
+/* EXCEPTION: OTP Input harus HITAM! */
+input[type="text"][id^="otp-"] {
+    background-color: white !important;
+    color: #000000 !important;
+}
+
+/* Override Chrome/Safari autofill styles */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: white !important;
+    background-color: transparent !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* OTP Input autofill override */
+input[id^="otp-"]:-webkit-autofill,
+input[id^="otp-"]:-webkit-autofill:hover,
+input[id^="otp-"]:-webkit-autofill:focus,
+input[id^="otp-"]:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px white inset !important;
+    -webkit-text-fill-color: #000000 !important;
+    background-color: white !important;
+}
+
+/* Firefox autofill */
+input:-moz-autofill,
+input:-moz-autofill-preview {
+    background-color: transparent !important;
+    color: white !important;
+}
+
+/* OTP Input Firefox */
+input[id^="otp-"]:-moz-autofill,
+input[id^="otp-"]:-moz-autofill-preview {
+    background-color: white !important;
+    color: #000000 !important;
+}

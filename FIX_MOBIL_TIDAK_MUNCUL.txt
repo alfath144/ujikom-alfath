@@ -1,0 +1,121 @@
+═══════════════════════════════════════════════════════════════
+  🔧 FIX: MOBIL TIDAK MUNCUL SAMA SEKALI
+═══════════════════════════════════════════════════════════════
+
+MASALAH DITEMUKAN:
+1. ❌ File model salah nama: "porsche_911_gt3rs" (tanpa .glb)
+2. ❌ Canvas tidak render sama sekali
+
+═══════════════════════════════════════════════════════════════
+  ✅ SOLUSI LENGKAP (IKUTI URUTAN!)
+═══════════════════════════════════════════════════════════════
+
+LANGKAH 1: RENAME FILE MODEL
+-----------------------------
+Double-click: RENAME_MODEL.bat
+
+Script ini akan rename:
+porsche_911_gt3rs → porsche_911_gt3rs.glb
+
+LANGKAH 2: REBUILD VITE
+-----------------------
+Double-click: FIX_VITE_ERROR.bat
+
+Atau manual:
+npm run build
+
+LANGKAH 3: REFRESH BROWSER
+---------------------------
+1. Buka halaman login
+2. Tekan Ctrl+F5 (hard refresh)
+3. Buka Console (F12)
+
+LANGKAH 4: CEK CONSOLE LOG
+---------------------------
+Anda HARUS melihat pesan ini di Console:
+
+🚀 "Porsche UI Bootstrap starting..."
+📍 "Page: login"
+✅ "Mount point found: ..."
+✅ "React mounted successfully!"
+🎬 "Scene mounted! Layout side: left"
+🚗 "Attempting to load Porsche model..."
+📍 "Model URL: /assets/models/porsche_911_gt3rs.glb"
+
+Jika model berhasil load:
+✅ "Model loaded successfully!"
+
+Jika model gagal:
+⚠️ "Model load failed, using fallback box"
+
+═══════════════════════════════════════════════════════════════
+  🔍 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: Tidak ada log sama sekali di Console
+SOLUTION:
+  - Vite belum di-build
+  - Jalankan: npm run build
+  - Refresh browser: Ctrl+F5
+
+PROBLEM: Error "Failed to mount React"
+SOLUTION:
+  - Ada error di code
+  - Screenshot error dan kirim ke saya
+
+PROBLEM: Log muncul tapi Canvas tidak terlihat
+SOLUTION:
+  - Inspect element (F12 → Elements)
+  - Cari <div id="porsche-scene-root">
+  - Cek apakah ada <canvas> di dalamnya
+  - Screenshot dan kirim ke saya
+
+PROBLEM: Canvas ada tapi hitam polos
+SOLUTION:
+  - Lighting issue atau model tidak render
+  - Cek Console untuk error Three.js
+  - Fallback box seharusnya tetap muncul
+
+═══════════════════════════════════════════════════════════════
+  📋 CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+Sebelum rebuild, pastikan:
+✓ File renamed: porsche_911_gt3rs.glb (dengan .glb!)
+✓ File ada di: public/assets/models/
+✓ Ukuran file: ~24 MB (sesuai screenshot)
+
+Setelah rebuild, pastikan:
+✓ Folder public/build/ ada
+✓ File manifest.json ada
+✓ Console log muncul
+✓ Canvas element ada di DOM
+✓ Mobil (fallback atau model) muncul
+
+═══════════════════════════════════════════════════════════════
+  💡 YANG AKAN MUNCUL
+═══════════════════════════════════════════════════════════════
+
+MINIMAL (Fallback Box):
+- Kotak silver metallic
+- 4 roda hitam di pojok
+- Headlights menyala (cyan + orange)
+- Posisi: kiri halaman
+
+OPTIMAL (Model GLB):
+- Porsche 911 GT3 RS 3D
+- Detail lengkap
+- Headlights menyala
+- Posisi: kiri halaman
+
+═══════════════════════════════════════════════════════════════
+  🚀 QUICK FIX (3 LANGKAH)
+═══════════════════════════════════════════════════════════════
+
+1. Double-click: RENAME_MODEL.bat
+2. Double-click: FIX_VITE_ERROR.bat
+3. Refresh browser: Ctrl+F5
+
+Lalu screenshot Console (F12) dan kirim ke saya!
+
+═══════════════════════════════════════════════════════════════

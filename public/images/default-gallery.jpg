@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#fff3cd"/>
+  <rect x="50" y="50" width="300" height="200" fill="#ffeaa7" stroke="#fdcb6e" stroke-width="2"/>
+  <rect x="80" y="80" width="60" height="40" fill="#fdcb6e"/>
+  <rect x="150" y="80" width="60" height="40" fill="#fdcb6e"/>
+  <rect x="220" y="80" width="60" height="40" fill="#fdcb6e"/>
+  <rect x="80" y="130" width="60" height="40" fill="#fdcb6e"/>
+  <rect x="150" y="130" width="60" height="40" fill="#fdcb6e"/>
+  <rect x="220" y="130" width="60" height="40" fill="#fdcb6e"/>
+  <text x="200" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#6c757d">No Gallery Cover</text>
+</svg>

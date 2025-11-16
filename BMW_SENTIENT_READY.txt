@@ -1,0 +1,244 @@
+═══════════════════════════════════════════════════════════════
+  🧠 BMW M4 SENTIENT HEADLIGHTS - AI CO-PILOT READY!
+═══════════════════════════════════════════════════════════════
+
+UPGRADE COMPLETE:
+BMW M4 Headlights sekarang HIDUP dan EKSPRESIF seperti mata yang bisa
+"berbicara" dengan gerakan dan cahaya! Mereka memahami user tanpa kata-kata.
+
+═══════════════════════════════════════════════════════════════
+  👁️ CURSOR TRACKING (HEADLIGHT "EYES")
+═══════════════════════════════════════════════════════════════
+
+SMOOTH LERP TRACKING:
+✅ Headlights follow cursor dengan smooth lerp (0.08)
+✅ Individual "eye" movement (left/right glow translate)
+✅ Body tilt/yaw (subtle 0.3° rotation)
+✅ Fast cursor → lag then catch up naturally
+✅ Cursor leaves window → blink once + return to neutral
+
+BEHAVIOR:
+- Mouse move → Eyes track smoothly
+- Fast movement → Lag + catch up (realistic)
+- Leave window → Blink + reset to center
+- Return → Resume tracking
+
+═══════════════════════════════════════════════════════════════
+  📝 FORM FOCUS REACTIONS
+═══════════════════════════════════════════════════════════════
+
+INPUT FOCUS:
+✅ Headlights glow brighter (brightness 1.3)
+✅ Forward tilt (translateZ 5px) - paying attention
+✅ Single blink - acknowledgment
+✅ Duration: 300ms
+
+FIELD SWITCHING:
+✅ Blink once when switching
+✅ Smooth re-center
+✅ Engage attention on new field
+
+═══════════════════════════════════════════════════════════════
+  ✉️ EMAIL/USERNAME VALIDATION
+═══════════════════════════════════════════════════════════════
+
+VALID INPUT:
+✅ NOD APPROVAL:
+   - Downward tilt (rotateX 8deg)
+   - Double blink (100ms + 300ms)
+   - Shimmer effect (0.5s)
+   - "Got it 👍" expression
+
+INVALID INPUT:
+✅ SHOW CONFUSION:
+   - Flicker (6x @ 80ms)
+   - Left-right shake (2° × 4 cycles)
+   - Orange warning glow (800ms)
+   - "Huh? ❓" expression
+
+═══════════════════════════════════════════════════════════════
+  🔑 PASSWORD VALIDATION
+═══════════════════════════════════════════════════════════════
+
+EMPTY:
+✅ Soft blink
+
+VALID (≥6 chars):
+✅ Subtle pulse
+✅ Approval indication
+
+INVALID (<6 chars):
+✅ DISAPPOINTED SHAKE:
+   - Tilt left-right (3° × 4 cycles)
+   - Dim (opacity 0.3 for 1s)
+   - "Really? 😔" expression
+
+═══════════════════════════════════════════════════════════════
+  ❌ LOGIN ERROR BEHAVIOR
+═══════════════════════════════════════════════════════════════
+
+INVALID CREDENTIALS:
+✅ Flash RED (300ms)
+✅ Reverse motion (translateZ -10px) - annoyed
+✅ "Seriously? 😒" expression
+
+3X FAILURES:
+✅ Dim gradually
+✅ Slow return to normal
+✅ "Bruh again? 🤦" expression
+
+═══════════════════════════════════════════════════════════════
+  ✅ SUCCESSFUL LOGIN
+═══════════════════════════════════════════════════════════════
+
+SEQUENCE:
+1. Bright WHITE flare (brightness 2)
+2. Forward motion (translateZ 10px)
+3. Floor reflection ripple
+4. Intense pulse
+5. Proceed to page transition
+6. "Let's go! 🚀" expression
+
+═══════════════════════════════════════════════════════════════
+  🎬 INTERACTION MATRIX
+═══════════════════════════════════════════════════════════════
+
+USER ACTION          → HEADLIGHT RESPONSE
+─────────────────────────────────────────────────────────────
+Mouse move           → Track smoothly (lerp)
+Mouse leave          → Blink + reset
+Input focus          → Brighten + tilt forward + blink
+Field switch         → Blink + re-center
+Valid email          → Nod + double blink + shimmer
+Invalid email        → Flicker + shake + orange glow
+Valid password       → Subtle pulse
+Invalid password     → Disappointed shake + dim
+Login success        → White flare + forward + ripple
+Login error          → Red flash + reverse
+Hover link           → Pulse (4x)
+Click link           → Blink (2x) + sweep
+
+═══════════════════════════════════════════════════════════════
+  💫 IDLE BEHAVIOR
+═══════════════════════════════════════════════════════════════
+
+BREATHING EFFECT:
+✅ Subtle brightness oscillation (every 5s)
+✅ Glow pulse like heartbeat
+✅ Floating animation (sine wave)
+✅ Scale breathing (0.95 - 1.05)
+
+ALWAYS ALIVE:
+- Never static
+- Always subtle movement
+- Feels organic
+- Ready to respond
+
+═══════════════════════════════════════════════════════════════
+  🎯 EMOTIONAL EXPRESSIONS
+═══════════════════════════════════════════════════════════════
+
+HAPPY (Valid input):
+- Nod + double blink + shimmer
+- "👍 Nice!"
+
+CONFUSED (Invalid input):
+- Flicker + shake + orange glow
+- "❓ What?"
+
+DISAPPOINTED (Weak password):
+- Shake + dim
+- "😔 Really?"
+
+ANNOYED (Login error):
+- Red flash + reverse
+- "😒 Again?"
+
+EXCITED (Login success):
+- White flare + forward
+- "🚀 Let's go!"
+
+ATTENTIVE (Focus):
+- Brighten + tilt
+- "👀 Watching"
+
+═══════════════════════════════════════════════════════════════
+  🛠️ TECHNICAL IMPLEMENTATION
+═══════════════════════════════════════════════════════════════
+
+CURSOR TRACKING:
+- RequestAnimationFrame loop
+- Smooth lerp (0.08 factor)
+- 3D rotation (rotateX, rotateY, rotateZ)
+- Individual glow translation
+
+VALIDATION:
+- Email regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+- Username: ≥3 chars
+- Password: ≥6 chars
+- Real-time blur event
+
+ANIMATIONS:
+- CSS keyframes (shimmer, pulse, flare)
+- JavaScript intervals (blink, shake, flicker)
+- Transform combinations (rotate + translate + scale)
+- Filter effects (blur, brightness, saturate)
+
+STATES:
+- idle
+- tracking
+- focused
+- validating
+- approved
+- confused
+- disappointed
+- success
+- error
+
+═══════════════════════════════════════════════════════════════
+  🚀 DEPLOY
+═══════════════════════════════════════════════════════════════
+
+npm run build
+
+Lalu Ctrl+F5
+
+═══════════════════════════════════════════════════════════════
+  🎮 TEST SCENARIOS
+═══════════════════════════════════════════════════════════════
+
+1. Move mouse around → Watch eyes follow
+2. Leave window → See blink + reset
+3. Focus email field → See brighten + tilt
+4. Type valid email + blur → See nod + double blink
+5. Type invalid email + blur → See flicker + shake
+6. Type short password + blur → See disappointed shake
+7. Type valid password + blur → See subtle pulse
+8. Submit empty form → See red flash
+9. Submit valid form → See white flare + forward
+10. Hover register link → See pulse
+
+═══════════════════════════════════════════════════════════════
+  💡 USER EXPERIENCE
+═══════════════════════════════════════════════════════════════
+
+FEELS LIKE:
+- BMW M4 is your co-pilot
+- Headlights are sentient eyes
+- They understand you
+- They communicate emotions
+- They guide you
+- They react naturally
+- They feel alive
+
+NO WORDS NEEDED:
+- Gestures speak louder
+- Light = language
+- Motion = emotion
+- Interaction = connection
+
+═══════════════════════════════════════════════════════════════
+
+DEPLOY SEKARANG DAN RASAKAN BMW M4 YANG HIDUP! 🏎️🧠✨
+
+═══════════════════════════════════════════════════════════════

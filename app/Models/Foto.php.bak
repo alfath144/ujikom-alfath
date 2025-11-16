@@ -1,0 +1,159 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Storage;
+
+class Foto extends Model
+{
+    use HasFactory;
+
+    protected $table = 'foto';
+    
+    protected $fillable = [
+        'judul',
+        'deskripsi',
+        'file',
+        'file_path',
+        'kategori_id',
+        'gallery_id',
+        'user_id',
+        'created_at',
+        'updated_at'
+    ];
+
+    protected $appends = ['image_url', 'full_path', 'likes_count', 'shares_count', 'bookmarks_count'];
+
+    // Relasi dengan User
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    // Relasi dengan Kategori
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class, 'kategori_id');
+    }
+
+    // Relasi dengan Gallery
+    public function gallery()
+    {
+        return $this->belongsTo(Gallery::class, 'gallery_id');
+    }
+
+    // Relasi dengan Komentar
+    public function komentar()
+    {
+        return $this->hasMany(Komentar::class);
+    }
+
+    // Relasi dengan Like
+    public function likes()
+    {
+        return $this->morphMany(Like::class, 'likeable');
+    }
+
+    // Relasi dengan Share
+    public function shares()
+    {
+        return $this->morphMany(Share::class, 'shareable');
+    }
+
+    // Relasi dengan Bookmark
+    public function bookmarks()
+    {
+        return $this->morphMany(Bookmark::class, 'bookmarkable');
+    }
+
+    // Accessor untuk jumlah like
+    public function getLikesCountAttribute()
+    {
+        return $this->likes()->count();
+    }
+
+    // Accessor untuk jumlah share
+    public function getSharesCountAttribute()
+    {
+        return $this->shares()->count();
+    }
+
+    // Accessor untuk jumlah bookmark
+    public function getBookmarksCountAttribute()
+    {
+        return $this->bookmarks()->count();
+    }
+
+    // Check if user has liked this foto
+    public function isLikedBy($userId)
+    {
+        return $this->likes()->where('user_id', $userId)->exists();
+    }
+
+    // Check if user has bookmarked this foto
+    public function isBookmarkedBy($userId)
+    {
+        return $this->bookmarks()->where('user_id', $userId)->exists();
+    }
+
+    /**
+     * Get the URL for the photo
+     *
+     * @return string|null
+     */
+    public function getImageUrlAttribute()
+    {
+        // If file_path starts with http, it's an external URL
+        if ($this->file_path && strpos($this->file_path, 'http') === 0) {
+            return $this->file_path;
+        }
+        
+        // Use file_path if available, otherwise use file
+        $path = $this->file_path ?: $this->file;
+        
+        // If no path is available, return null
+        if (empty($path)) {
+            return null;
+        }
+        
+        // Remove 'public/' prefix if it exists
+        $path = str_replace('public/', '', $path);
+        
+        // Generate URL for the file
+        return asset('storage/' . ltrim($path, '/'));
+    }
+
+    /**
+     * Get the full path to the photo
+     *
+     * @return string
+     */
+    public function getFullPathAttribute()
+    {
+        $path = $this->file_path ?: $this->file;
+        if (empty($path)) {
+            return '';
+        }
+        
+        return storage_path('app/public/' . ltrim($path, '/'));
+    }
+
+    /**
+     * The "booting" method of the model.
+     *
+     * @return void
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Delete the file when the model is deleted
+        static::deleting(function ($foto) {
+            if ($foto->file && Storage::disk('public')->exists($foto->file)) {
+                Storage::disk('public')->delete($foto->file);
+            }
+        });
+    }
+}

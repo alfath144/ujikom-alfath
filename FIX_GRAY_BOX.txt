@@ -1,0 +1,120 @@
+═══════════════════════════════════════════════════════════════
+  🔧 CARA MEMPERBAIKI GRAY BOX (Model GLB Tidak Muncul)
+═══════════════════════════════════════════════════════════════
+
+MASALAH: Kotak abu-abu muncul karena model GLB tidak berhasil di-load.
+
+═══════════════════════════════════════════════════════════════
+  ✅ LANGKAH 1: CEK APAKAH FILE GLB ADA
+═══════════════════════════════════════════════════════════════
+
+Double-click: CHECK_MODEL.bat
+
+Atau cek manual:
+- Buka folder: public\assets\models\
+- Cari file: porsche_911_gt3rs.glb
+- Pastikan nama file PERSIS (lowercase, underscore)
+
+═══════════════════════════════════════════════════════════════
+  📥 LANGKAH 2: DOWNLOAD MODEL GLB (Jika Belum Ada)
+═══════════════════════════════════════════════════════════════
+
+OPSI A: Sketchfab (Gratis)
+---------------------------
+1. Buka: https://sketchfab.com/search?q=porsche+911+gt3+rs&type=models
+2. Cari model dengan label "Downloadable" atau "Free Download"
+3. Klik model → Download → Pilih format "glTF" atau "GLB"
+4. Extract jika ZIP
+5. Rename file menjadi: porsche_911_gt3rs.glb
+6. Taruh di: public\assets\models\porsche_911_gt3rs.glb
+
+OPSI B: Model Alternatif
+-------------------------
+Jika tidak ada Porsche GT3 RS, cari:
+- "porsche 911"
+- "sports car"
+- "racing car"
+
+Pastikan format GLB atau GLTF!
+
+OPSI C: Biarkan Gray Box
+-------------------------
+Gray box adalah fallback - semua interaksi tetap berfungsi!
+Headlights, animasi, dan transisi tetap jalan.
+
+═══════════════════════════════════════════════════════════════
+  🔍 LANGKAH 3: CEK BROWSER CONSOLE
+═══════════════════════════════════════════════════════════════
+
+1. Buka halaman login
+2. Tekan F12 (Developer Tools)
+3. Klik tab "Console"
+4. Cari pesan:
+   - 🚗 "Loading Porsche from: ..."
+   - ✅ "Model loaded: ..." (jika berhasil)
+   - ❌ "Failed to load model: ..." (jika gagal)
+
+Jika ada error 404:
+- File tidak ada di path yang benar
+- Cek nama file dan lokasi
+
+Jika ada error CORS:
+- Model harus di public/ folder (sudah benar)
+
+═══════════════════════════════════════════════════════════════
+  🔨 LANGKAH 4: REBUILD SETELAH FIX
+═══════════════════════════════════════════════════════════════
+
+Setelah file GLB ada di tempat yang benar:
+
+1. Double-click: REBUILD.bat
+2. Tunggu build selesai
+3. Refresh browser: Ctrl+F5
+4. Model seharusnya muncul!
+
+═══════════════════════════════════════════════════════════════
+  📋 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: File ada tapi tetap gray box
+SOLUTION:
+  - Cek ukuran file (harus >100 KB)
+  - Cek format (harus .glb atau .gltf)
+  - Coba model lain (mungkin file corrupt)
+
+PROBLEM: Error "Failed to parse GLB"
+SOLUTION:
+  - File rusak atau format salah
+  - Download ulang dari sumber lain
+  - Pastikan download complete (tidak terputus)
+
+PROBLEM: Model terlalu besar/kecil
+SOLUTION:
+  - Sudah di-handle dengan scale={[0.15, 0.15, 0.15]}
+  - Jika masih terlalu besar, edit porsche-ui.jsx
+  - Ubah scale menjadi lebih kecil (misal 0.1)
+
+═══════════════════════════════════════════════════════════════
+  💡 TIPS
+═══════════════════════════════════════════════════════════════
+
+✓ Nama file harus PERSIS: porsche_911_gt3rs.glb (lowercase!)
+✓ Lokasi: public/assets/models/ (bukan resources!)
+✓ Format: GLB lebih baik dari GLTF (single file)
+✓ Ukuran ideal: 5-15 MB (tidak terlalu besar)
+✓ Jika ragu, biarkan gray box - tetap keren!
+
+═══════════════════════════════════════════════════════════════
+  🎯 QUICK CHECK
+═══════════════════════════════════════════════════════════════
+
+1. File ada? → CHECK_MODEL.bat
+2. Console error? → F12 → Console tab
+3. Rebuild? → REBUILD.bat
+4. Refresh? → Ctrl+F5
+
+═══════════════════════════════════════════════════════════════
+
+Jika masih bermasalah, screenshot Console (F12) dan kirim ke saya!
+
+═══════════════════════════════════════════════════════════════

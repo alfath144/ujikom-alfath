@@ -1,0 +1,127 @@
+═══════════════════════════════════════════════════════════════
+  ❌ ERROR: Vite manifest not found
+═══════════════════════════════════════════════════════════════
+
+ERROR MESSAGE:
+"Vite manifest not found at: C:\xampp\htdocs\smkn-4-gallery\public\build/manifest.json"
+
+PENYEBAB:
+Vite belum di-build atau build gagal, sehingga file manifest.json tidak ada.
+
+═══════════════════════════════════════════════════════════════
+  ✅ SOLUSI CEPAT (PILIH SALAH SATU)
+═══════════════════════════════════════════════════════════════
+
+CARA 1: OTOMATIS (TERMUDAH!)
+-----------------------------
+Double-click: FIX_VITE_ERROR.bat
+
+Script ini akan:
+1. Cek Node.js dan npm
+2. Install dependencies jika belum
+3. Clean old build
+4. Build Vite assets
+5. Verify hasil build
+
+CARA 2: MANUAL
+--------------
+Buka Command Prompt di folder project, lalu:
+
+1. Install dependencies (jika belum):
+   npm install
+
+2. Build Vite:
+   npm run build
+
+3. Tunggu hingga selesai (30-60 detik)
+
+4. Cek apakah folder public/build/ ada
+
+═══════════════════════════════════════════════════════════════
+  🔍 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: "npm: command not found"
+SOLUTION:
+  - Node.js belum terinstall
+  - Download dari: https://nodejs.org/
+  - Install, lalu restart Command Prompt
+  - Jalankan ulang: npm run build
+
+PROBLEM: "npm install" gagal
+SOLUTION:
+  - Hapus folder node_modules
+  - Hapus file package-lock.json
+  - Jalankan ulang: npm install
+
+PROBLEM: "npm run build" error syntax
+SOLUTION:
+  - Ada error di code (porsche-ui.jsx)
+  - Cek Console untuk error detail
+  - Screenshot error dan kirim ke saya
+
+PROBLEM: Build berhasil tapi manifest tetap tidak ada
+SOLUTION:
+  - Cek folder public/build/ ada atau tidak
+  - Cek permission folder (read/write)
+  - Restart XAMPP
+  - Jalankan ulang: npm run build
+
+═══════════════════════════════════════════════════════════════
+  📋 CHECKLIST SETELAH BUILD
+═══════════════════════════════════════════════════════════════
+
+Setelah build berhasil, cek:
+
+✓ Folder public/build/ ada
+✓ File public/build/manifest.json ada
+✓ Folder public/build/assets/ ada
+✓ File *.js dan *.css ada di assets/
+
+Jika semua ada:
+1. Refresh browser: Ctrl+F5
+2. Error seharusnya hilang
+3. Halaman login muncul dengan style baru
+
+═══════════════════════════════════════════════════════════════
+  🚀 LANGKAH LENGKAP (Step by Step)
+═══════════════════════════════════════════════════════════════
+
+1. Double-click: FIX_VITE_ERROR.bat
+   (Atau jalankan: npm run build)
+
+2. Tunggu hingga muncul:
+   "✓ built in X.XXs"
+
+3. Cek folder public/build/ ada
+
+4. Refresh browser: Ctrl+F5
+
+5. Halaman login seharusnya muncul!
+
+═══════════════════════════════════════════════════════════════
+  💡 TIPS
+═══════════════════════════════════════════════════════════════
+
+✓ Setiap kali edit code, harus rebuild (npm run build)
+✓ Untuk development, gunakan: npm run dev (hot reload)
+✓ Jika error persist, hapus node_modules dan install ulang
+✓ Pastikan XAMPP Apache running
+✓ Pastikan tidak ada antivirus blocking npm
+
+═══════════════════════════════════════════════════════════════
+  🆘 MASIH ERROR?
+═══════════════════════════════════════════════════════════════
+
+Jika masih error setelah build:
+
+1. Screenshot error message lengkap
+2. Screenshot hasil dari: npm run build
+3. Cek apakah folder public/build/ ada
+4. Kirim screenshot ke saya
+
+═══════════════════════════════════════════════════════════════
+
+QUICK FIX: Double-click FIX_VITE_ERROR.bat sekarang!
+
+═══════════════════════════════════════════════════════════════

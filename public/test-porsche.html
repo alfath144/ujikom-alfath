@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Porsche 3D - Direct Three.js</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(60% 80% at 50% 50%, rgba(0,0,0,0.9) 0%, #000 100%), #000;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #info {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+        #info h2 { margin: 0 0 10px 0; font-size: 18px; }
+        #info p { margin: 5px 0; font-size: 14px; }
+        .status { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+        .status.ok { background: #0f0; }
+        .status.error { background: #f00; }
+        .status.loading { background: #ff0; }
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h2>🏎️ Porsche 3D Test</h2>
+        <p><span class="status loading"></span> <span id="status">Loading Three.js...</span></p>
+        <p id="model-status"></p>
+        <p id="instructions" style="margin-top: 10px; font-size: 12px; opacity: 0.7;"></p>
+    </div>
+    <div id="canvas-container"></div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        const statusEl = document.getElementById('status');
+        const modelStatusEl = document.getElementById('model-status');
+        const instructionsEl = document.getElementById('instructions');
+
+        function updateStatus(text, type = 'loading') {
+            statusEl.textContent = text;
+            const dot = document.querySelector('.status');
+            dot.className = `status ${type}`;
+        }
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(3, 1.2, 4);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        updateStatus('Three.js loaded! Setting up scene...', 'ok');
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        directionalLight.position.set(2, 3, 1);
+        directionalLight.castShadow = true;
+        scene.add(directionalLight);
+
+        // Headlights (spotlights)
+        const headlight1 = new THREE.SpotLight(0x00ccff, 2, 20, 0.5, 0.6);
+        headlight1.position.set(0.8, 0.6, 1.2);
+        headlight1.castShadow = true;
+        scene.add(headlight1);
+
+        const headlight2 = new THREE.SpotLight(0xff8800, 2, 20, 0.5, 0.6);
+        headlight2.position.set(-0.8, 0.6, 1.2);
+        headlight2.castShadow = true;
+        scene.add(headlight2);
+
+        // Floor
+        const floorGeometry = new THREE.PlaneGeometry(30, 30);
+        const floorMaterial = new THREE.MeshStandardMaterial({
+            color: 0x0a0a0a,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -0.01;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // Particles (stars)
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 500;
+        const posArray = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 50;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.6
+        });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        // Controls
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableZoom = true;
+        controls.enablePan = false;
+        controls.maxPolarAngle = Math.PI / 2.4;
+        controls.minPolarAngle = Math.PI / 3;
+
+        updateStatus('Scene ready! Loading Porsche model...', 'ok');
+
+        // Load Porsche model
+        const loader = new GLTFLoader();
+        let carModel = null;
+        const modelPath = '/assets/models/porsche_911_gt3rs.glb';
+
+        loader.load(
+            modelPath,
+            (gltf) => {
+                carModel = gltf.scene;
+                carModel.position.set(0, -0.5, 0);
+                carModel.rotation.y = Math.PI / 9;
+                carModel.traverse((node) => {
+                    if (node.isMesh) {
+                        node.castShadow = true;
+                        node.receiveShadow = true;
+                    }
+                });
+                scene.add(carModel);
+                updateStatus('Porsche loaded successfully!', 'ok');
+                modelStatusEl.innerHTML = '<span class="status ok"></span> Model: Loaded from ' + modelPath;
+                instructionsEl.textContent = 'Drag to rotate • Scroll to zoom • Model is rendering!';
+            },
+            (progress) => {
+                const percent = Math.round((progress.loaded / progress.total) * 100);
+                updateStatus(`Loading model: ${percent}%`, 'loading');
+            },
+            (error) => {
+                console.error('Error loading model:', error);
+                updateStatus('Model not found - using fallback box', 'error');
+                modelStatusEl.innerHTML = '<span class="status error"></span> Model: Not found at ' + modelPath;
+                instructionsEl.textContent = 'Place porsche_911_gt3rs.glb in public/assets/models/ folder';
+                
+                // Fallback box
+                const boxGeometry = new THREE.BoxGeometry(1.8, 0.6, 3.5);
+                const boxMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xdddddd,
+                    metalness: 0.7,
+                    roughness: 0.3
+                });
+                carModel = new THREE.Mesh(boxGeometry, boxMaterial);
+                carModel.position.set(0, -0.5, 0);
+                carModel.rotation.y = Math.PI / 9;
+                carModel.castShadow = true;
+                scene.add(carModel);
+            }
+        );
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Breathing headlights
+            const time = Date.now() * 0.001;
+            headlight1.intensity = 2 + Math.sin(time * 1.2) * 0.15;
+            headlight2.intensity = 2 + Math.sin(time * 1.2) * 0.15;
+
+            // Rotate particles slowly
+            particles.rotation.y += 0.0002;
+
+            // Subtle car rotation
+            if (carModel) {
+                carModel.rotation.y = Math.PI / 9 + Math.sin(time * 0.5) * 0.02;
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        console.log('✅ Three.js test running!');
+        console.log('Model path:', modelPath);
+        console.log('If model doesn\'t load, check:', window.location.origin + modelPath);
+    </script>
+</body>
+</html>

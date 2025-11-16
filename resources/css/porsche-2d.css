@@ -1,0 +1,241 @@
+/* Porsche 2D with 3D-like effects */
+
+.porsche-container {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 50vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.porsche-container.left {
+    left: 0;
+}
+
+.porsche-container.right {
+    right: 0;
+}
+
+.porsche-car {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: auto;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 10px 40px rgba(0,200,255,0.3));
+}
+
+.porsche-car.sprinting {
+    transition: all 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.porsche-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+.porsche-svg-fallback {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+/* Headlights */
+.headlight {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00c8ff 0%, transparent 70%);
+    box-shadow: 0 0 20px rgba(0,200,255,0.8), 0 0 40px rgba(0,200,255,0.4);
+    transition: all 0.3s ease;
+    animation: breathe 2s ease-in-out infinite;
+}
+
+.headlight-left {
+    top: 45%;
+    left: 85%;
+}
+
+.headlight-right {
+    top: 45%;
+    left: 80%;
+    background: radial-gradient(circle, #ff6400 0%, transparent 70%);
+    box-shadow: 0 0 20px rgba(255,100,0,0.8), 0 0 40px rgba(255,100,0,0.4);
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* Exhaust smoke */
+.exhaust-smoke {
+    position: absolute;
+    bottom: 30%;
+    left: 5%;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(200,200,200,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: smoke 3s ease-in-out infinite;
+}
+
+@keyframes smoke {
+    0% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+    50% { transform: translate(-10px, -20px) scale(1.2); opacity: 0.1; }
+    100% { transform: translate(-20px, -40px) scale(1.5); opacity: 0; }
+}
+
+/* Tire glow */
+.tire-glow {
+    position: absolute;
+    width: 40px;
+    height: 10px;
+    background: radial-gradient(ellipse, rgba(0,200,255,0.4) 0%, transparent 70%);
+    bottom: 15%;
+    filter: blur(5px);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.tire-front {
+    left: 70%;
+}
+
+.tire-rear {
+    left: 20%;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Reflection floor */
+.reflection-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+}
+
+/* Ambient particles */
+.ambient-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(0,200,255,0.4);
+    border-radius: 50%;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+/* Sparks canvas */
+.sparks-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Motion blur overlay */
+.motion-blur-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(0,200,255,0.1) 0%, transparent 70%);
+    backdrop-filter: blur(8px) saturate(150%);
+    z-index: 10;
+    animation: blurFade 1.2s ease-out forwards;
+}
+
+@keyframes blurFade {
+    0% { opacity: 0; }
+    30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Light trail */
+.light-trail {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0,200,255,0.8) 50%, transparent 100%);
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: trail 1.2s ease-out forwards;
+    filter: blur(2px);
+}
+
+@keyframes trail {
+    0% {
+        opacity: 0;
+        width: 0;
+    }
+    30% {
+        opacity: 1;
+        width: 300px;
+    }
+    100% {
+        opacity: 0;
+        width: 600px;
+    }
+}
+
+/* Screen shake */
+body.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate(-2px, 1px); }
+    20%, 40%, 60%, 80% { transform: translate(2px, -1px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .porsche-container {
+        width: 100vw;
+        opacity: 0.6;
+    }
+    
+    .porsche-car {
+        width: 250px;
+    }
+}

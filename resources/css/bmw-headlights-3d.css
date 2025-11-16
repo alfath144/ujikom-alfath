@@ -1,0 +1,449 @@
+/* BMW M Series Headlights - 3D Enhanced Styles */
+
+.bmw-3d-container {
+    position: fixed;
+    top: 0;
+    width: 50vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bmw-3d-container.left {
+    left: 0;
+    background: linear-gradient(90deg, 
+        rgba(0,0,0,0.4) 0%, 
+        rgba(0,0,0,0.2) 50%,
+        transparent 100%
+    );
+}
+
+.bmw-3d-container.right {
+    right: 0;
+    background: linear-gradient(-90deg, 
+        rgba(0,0,0,0.4) 0%, 
+        rgba(0,0,0,0.2) 50%,
+        transparent 100%
+    );
+}
+
+/* Carbon fiber texture overlay */
+.bmw-3d-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.1) 2px,
+            rgba(0,0,0,0.1) 4px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.05) 2px,
+            rgba(0,0,0,0.05) 4px
+        );
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+}
+
+/* Showroom vignette */
+.bmw-3d-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center, 
+        transparent 20%, 
+        rgba(0,0,0,0.3) 60%,
+        rgba(0,0,0,0.6) 100%
+    );
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Three.js canvas */
+.bmw-3d-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Light trail effects container */
+.light-trails {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+}
+
+.light-trail {
+    position: absolute;
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(100,180,255,0.8) 20%,
+        rgba(100,180,255,1) 50%,
+        rgba(100,180,255,0.8) 80%,
+        transparent 100%
+    );
+    box-shadow: 
+        0 0 20px rgba(100,180,255,0.8),
+        0 0 40px rgba(100,180,255,0.4);
+    filter: blur(2px);
+    opacity: 0;
+    animation: trailSweep 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes trailSweep {
+    0% {
+        transform: translateX(-100vw) scaleX(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100vw) scaleX(0);
+        opacity: 0;
+    }
+}
+
+/* Energy particles guiding to buttons */
+.energy-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, 
+        rgba(100,180,255,1) 0%, 
+        rgba(100,180,255,0) 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 0 10px rgba(100,180,255,0.8);
+    animation: particleFloat 3s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* Screen shake effect */
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+    20% { transform: translate(2px, -2px) rotate(0.5deg); }
+    30% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+    40% { transform: translate(2px, 2px) rotate(0.5deg); }
+    50% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+    60% { transform: translate(2px, -2px) rotate(0.5deg); }
+    70% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+    80% { transform: translate(2px, 2px) rotate(0.5deg); }
+    90% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+}
+
+body.shake {
+    animation: screenShake 0.4s ease-in-out;
+}
+
+/* Glow streaks during transitions */
+.glow-streak {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(100,180,255,0.6) 50%,
+        transparent 100%
+    );
+    box-shadow: 0 0 20px rgba(100,180,255,0.8);
+    filter: blur(1px);
+    top: 50%;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.glow-streak.active {
+    animation: streakPass 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes streakPass {
+    0% {
+        transform: translateX(-100%) scaleX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(0%) scaleX(1);
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%) scaleX(0);
+        opacity: 0;
+    }
+}
+
+/* Button interaction enhancements */
+.btn-submit,
+.tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-submit::before,
+.tab-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(100,180,255,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    pointer-events: none;
+}
+
+.btn-submit:hover::before,
+.tab-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Rumble effect on click */
+.btn-submit:active,
+.tab-btn:active {
+    animation: buttonRumble 0.3s ease;
+}
+
+@keyframes buttonRumble {
+    0%, 100% { transform: scale(1) translateY(0); }
+    25% { transform: scale(0.98) translateY(1px); }
+    50% { transform: scale(1.02) translateY(-1px); }
+    75% { transform: scale(0.99) translateY(1px); }
+}
+
+/* Reflection floor ripple */
+.floor-ripple {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 100px;
+    background: radial-gradient(ellipse at center,
+        rgba(100,180,255,0.2) 0%,
+        rgba(100,180,255,0.1) 30%,
+        transparent 60%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floor-ripple.active {
+    animation: rippleExpand 1s ease-out;
+}
+
+@keyframes rippleExpand {
+    0% {
+        width: 200px;
+        height: 100px;
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        width: 600px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* Ambient floating dust particles */
+.ambient-dust {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: dustFloat linear infinite;
+}
+
+@keyframes dustFloat {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(var(--dust-x), var(--dust-y)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Metallic reflection effect */
+.bmw-3d-container .metallic-reflection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(100,180,255,0.05) 30%,
+        rgba(255,255,255,0.1) 50%,
+        rgba(100,180,255,0.05) 70%,
+        transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    animation: reflectionSweep 4s ease-in-out infinite;
+}
+
+@keyframes reflectionSweep {
+    0%, 100% {
+        transform: translateX(-100%) skewX(-20deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translateX(100%) skewX(-20deg);
+        opacity: 0.3;
+    }
+}
+
+/* Neon accent lighting on UI elements */
+.form-control:focus {
+    box-shadow: 
+        0 0 0 4px rgba(0, 188, 212, 0.1),
+        0 0 20px rgba(100,180,255,0.3),
+        0 0 40px rgba(100,180,255,0.1) !important;
+}
+
+.btn-submit:hover {
+    box-shadow: 
+        0 8px 24px rgba(0, 188, 212, 0.4),
+        0 0 30px rgba(100,180,255,0.3),
+        0 0 60px rgba(100,180,255,0.1) !important;
+}
+
+/* Idle glow pulse */
+.bmw-3d-container.idle-glow::after {
+    animation: idleGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes idleGlowPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .bmw-3d-container {
+        width: 100vw;
+        height: 30vh;
+        top: 0;
+        left: 0 !important;
+        right: 0 !important;
+    }
+    
+    .bmw-3d-container.left,
+    .bmw-3d-container.right {
+        background: linear-gradient(180deg,
+            rgba(0,0,0,0.4) 0%,
+            rgba(0,0,0,0.2) 50%,
+            transparent 100%
+        );
+    }
+    
+    .light-trail {
+        width: 100px;
+        height: 2px;
+    }
+    
+    .energy-particle {
+        width: 3px;
+        height: 3px;
+    }
+}
+
+/* Performance optimization */
+@media (prefers-reduced-motion: reduce) {
+    .bmw-3d-container *,
+    .light-trail,
+    .energy-particle,
+    .glow-streak,
+    .ambient-dust {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Loading state */
+.bmw-3d-container.loading {
+    opacity: 0;
+    animation: fadeInContainer 0.8s ease forwards;
+}
+
+@keyframes fadeInContainer {
+    to {
+        opacity: 1;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .bmw-3d-container::before {
+        opacity: 0.1;
+    }
+    
+    .light-trail,
+    .energy-particle {
+        filter: brightness(1.5);
+    }
+}

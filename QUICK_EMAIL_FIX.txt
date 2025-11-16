@@ -1,0 +1,136 @@
+═══════════════════════════════════════════════════════════
+  QUICK FIX: EMAIL OTP TIDAK MASUK INBOX
+═══════════════════════════════════════════════════════════
+
+🔴 MASALAH:
+   Email OTP TIDAK dikirim ke inbox karena pakai driver "log"
+   
+🟢 SOLUSI CEPAT (5 MENIT):
+
+═══════════════════════════════════════════════════════════
+
+PILIHAN 1: Mailtrap (GRATIS - RECOMMENDED!) ⭐
+───────────────────────────────────────────────────────────
+
+1. Buka: https://mailtrap.io
+2. Sign up GRATIS (pakai Google/Email)
+3. Buat inbox → Copy credentials
+4. Buka file .env di project
+5. Ubah bagian MAIL jadi:
+
+   MAIL_MAILER=smtp
+   MAIL_HOST=sandbox.smtp.mailtrap.io
+   MAIL_PORT=2525
+   MAIL_USERNAME=(copy dari mailtrap)
+   MAIL_PASSWORD=(copy dari mailtrap)
+   MAIL_ENCRYPTION=tls
+   MAIL_FROM_ADDRESS=noreply@smkn4gallery.com
+   MAIL_FROM_NAME="SMKN 4 Gallery"
+
+6. Save dan jalankan:
+   php artisan config:clear
+   
+7. Test:
+   php artisan test:email test@gmail.com
+   
+8. Cek inbox di dashboard Mailtrap!
+
+═══════════════════════════════════════════════════════════
+
+PILIHAN 2: Gmail SMTP (untuk Production)
+───────────────────────────────────────────────────────────
+
+1. Login Gmail → https://myaccount.google.com/apppasswords
+2. Create App Password → pilih "Mail"
+3. Copy password 16 karakter
+4. Edit .env:
+
+   MAIL_MAILER=smtp
+   MAIL_HOST=smtp.gmail.com
+   MAIL_PORT=587
+   MAIL_USERNAME=youremail@gmail.com
+   MAIL_PASSWORD=(16 char app password)
+   MAIL_ENCRYPTION=tls
+   MAIL_FROM_ADDRESS=youremail@gmail.com
+   MAIL_FROM_NAME="SMKN 4 Gallery"
+
+5. Save dan clear config:
+   php artisan config:clear
+
+⚠️ CATATAN Gmail:
+   - Limit 500 email/hari
+   - Email bisa masuk SPAM folder
+   - Harus pakai App Password (bukan password biasa!)
+
+═══════════════════════════════════════════════════════════
+
+PILIHAN 3: Pakai OTP dari Log (Temporary)
+───────────────────────────────────────────────────────────
+
+Untuk development cepat:
+
+1. Register user baru
+2. Buka Console Browser (F12)
+3. Lihat response JSON → ada "otp_for_testing"
+4. Copy kode 6 digit
+5. Paste di form OTP
+
+ATAU
+
+1. Buka: storage/logs/laravel.log
+2. Cari: "OTP email sent to:"
+3. Di bawahnya ada OTP code
+4. Copy dan paste
+
+═══════════════════════════════════════════════════════════
+
+🧪 TEST EMAIL:
+
+Setelah setup, test dengan:
+
+   php artisan test:email your@email.com
+
+Jika masih "log driver", ikuti instruksi di layar!
+
+═══════════════════════════════════════════════════════════
+
+📝 CHECKLIST:
+
+[ ] Daftar Mailtrap.io (GRATIS)
+[ ] Copy SMTP credentials
+[ ] Edit .env file
+[ ] Ubah MAIL_MAILER=smtp
+[ ] Isi MAIL_USERNAME & MAIL_PASSWORD
+[ ] Save file .env
+[ ] Run: php artisan config:clear
+[ ] Test: php artisan test:email test@gmail.com
+[ ] Cek inbox di Mailtrap dashboard
+
+═══════════════════════════════════════════════════════════
+
+💡 TIPS:
+
+• Development: Pakai Mailtrap (gratis & aman)
+• Production: Pakai SendGrid/Mailgun
+• Jangan lupa cek SPAM folder!
+• OTP expire dalam 10 menit
+
+═══════════════════════════════════════════════════════════
+
+❓ TROUBLESHOOTING:
+
+Q: Email masih tidak masuk?
+A: 1. Cek .env sudah MAIL_MAILER=smtp
+   2. Run: php artisan config:clear
+   3. Restart Laravel: php artisan serve
+
+Q: Error connection refused?
+A: Cek MAIL_HOST dan MAIL_PORT benar
+
+Q: Gmail tidak bisa login?
+A: Harus pakai App Password, bukan password biasa!
+   Buat di: https://myaccount.google.com/apppasswords
+
+═══════════════════════════════════════════════════════════
+
+Untuk detail lengkap, baca: EMAIL_SETUP.md

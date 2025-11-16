@@ -1,0 +1,116 @@
+╔════════════════════════════════════════════════════════════╗
+║                                                            ║
+║        🔧 FIX AGENDA UPLOAD/UPDATE - JALANKAN INI! 🔧     ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+
+⚠️ URGENT FIX - Pilih salah satu cara:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 CARA 1: Jalankan PHP Script (PALING MUDAH!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Pastikan XAMPP MySQL sudah running
+2. Buka browser
+3. Buka URL ini:
+
+   http://127.0.0.1:8000/fix_agenda_columns.php
+
+   ATAU
+
+   http://localhost/smkn-4-gallery/public/fix_agenda_columns.php
+
+4. Script akan otomatis:
+   ✅ Menambahkan kolom 'created_by' dan 'updated_by'
+   ✅ Verify storage link
+   ✅ Check agendas folder
+   ✅ Show hasil fix
+
+5. Setelah selesai → Test di /agenda_admin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 CARA 2: Manual SQL di phpMyAdmin
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Buka: http://localhost/phpmyadmin
+2. Pilih database: smkn_4_gallery
+3. Click tab "SQL"
+4. Copy paste SQL berikut:
+
+-- COPY DARI SINI ↓ ↓ ↓
+
+ALTER TABLE `agendas` 
+ADD COLUMN IF NOT EXISTS `created_by` BIGINT UNSIGNED NULL AFTER `image`;
+
+ALTER TABLE `agendas` 
+ADD COLUMN IF NOT EXISTS `updated_by` BIGINT UNSIGNED NULL AFTER `created_by`;
+
+-- Verify
+SELECT 
+    COLUMN_NAME,
+    DATA_TYPE,
+    IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS 
+WHERE TABLE_NAME = 'agendas' 
+  AND TABLE_SCHEMA = 'smkn_4_gallery'
+  AND COLUMN_NAME IN ('created_by', 'updated_by', 'image')
+ORDER BY ORDINAL_POSITION;
+
+-- SAMPAI SINI ↑ ↑ ↑
+
+5. Click "Go"
+6. Harus muncul hasil:
+   - image (varchar, YES)
+   - created_by (bigint, YES)
+   - updated_by (bigint, YES)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 CARA 3: Storage Link (Jika image masih broken)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Buka CMD/Terminal di folder project:
+
+cd c:\xampp\htdocs\smkn-4-gallery
+
+Lalu jalankan SALAH SATU:
+
+# Option A:
+c:\xampp\php\php.exe artisan storage:link
+
+# Option B (jika error):
+mklink /D "c:\xampp\htdocs\smkn-4-gallery\public\storage" "c:\xampp\htdocs\smkn-4-gallery\storage\app\public"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ VERIFY FIX BERHASIL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Buka: http://127.0.0.1:8000/agenda_admin
+2. Click "Add New Agenda"
+3. Upload image → Save
+4. ✅ Thumbnail HARUS TAMPIL di table
+5. Click Edit → Upload image baru → Save
+6. ✅ Thumbnail HARUS UPDATE
+7. Buka: http://127.0.0.1:8000/agenda_public
+8. ✅ Images HARUS TAMPIL di timeline
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐛 MASIH ERROR?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check error di:
+- Browser Console (F12)
+- storage/logs/laravel.log
+
+Contact developer dengan screenshot error message!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 RECOMMENDED: Jalankan CARA 1 terlebih dahulu!
+   Script akan auto-detect dan fix semua issues.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

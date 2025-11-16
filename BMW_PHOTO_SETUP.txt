@@ -1,0 +1,138 @@
+═══════════════════════════════════════════════════════════════
+  📸 BMW M4 PHOTO SETUP - REALISTIC HEADLIGHTS!
+═══════════════════════════════════════════════════════════════
+
+KONSEP BARU:
+Pakai FOTO ASLI BMW M4 dengan background transparent + glowing overlays!
+Jauh lebih realistic daripada CSS shapes!
+
+═══════════════════════════════════════════════════════════════
+  📥 LANGKAH 1: DOWNLOAD & PREPARE IMAGE
+═══════════════════════════════════════════════════════════════
+
+CARA TERMUDAH:
+1. Save foto BMW M4 yang kamu punya
+2. Buka: https://www.remove.bg/
+3. Upload foto BMW M4
+4. Download hasil (background transparent)
+5. Rename jadi: bmw-m4-front.png
+6. Taruh di: public/images/bmw-m4-front.png
+
+ATAU MANUAL:
+1. Buka foto di Photoshop/GIMP
+2. Remove background (magic wand tool)
+3. Save as PNG (transparent)
+4. Taruh di: public/images/bmw-m4-front.png
+
+TIPS:
+- Pastikan headlights terlihat jelas
+- Background harus transparent
+- Format: PNG (bukan JPG!)
+- Ukuran: 800-1200px width ideal
+
+═══════════════════════════════════════════════════════════════
+  🚀 LANGKAH 2: REBUILD
+═══════════════════════════════════════════════════════════════
+
+npm run build
+
+Lalu Ctrl+F5
+
+═══════════════════════════════════════════════════════════════
+  💡 YANG AKAN TERLIHAT
+═══════════════════════════════════════════════════════════════
+
+DENGAN FOTO:
+✅ BMW M4 front view (realistic!)
+✅ Glowing overlays pada headlights (animated)
+✅ Light cones shooting dari headlights
+✅ Semua interaksi tetap jalan
+✅ Mouse tracking (3D rotation)
+✅ Sweep animation saat pindah halaman
+
+TANPA FOTO (Fallback):
+✅ CSS headlights (seperti sebelumnya)
+✅ Tetap functional dan animated
+
+═══════════════════════════════════════════════════════════════
+  🎬 FITUR DENGAN FOTO
+═══════════════════════════════════════════════════════════════
+
+IDLE:
+- Foto BMW M4 floating
+- Glowing overlays pulse pada headlights
+- Light cones animated
+- Light rays shooting
+
+PEEK (Show Password):
+- Foto rotate toward password field
+- Glow overlays intensify
+
+LOOK AWAY (Hide Password):
+- Foto rotate away
+- Glow overlays dim
+
+PULSE (Hover Link):
+- Glow overlays scale up/down
+
+SWEEP (Page Transition):
+- Foto sweep across screen
+- Light trail follows
+- Motion blur effect
+
+═══════════════════════════════════════════════════════════════
+  📋 FILE STRUCTURE
+═══════════════════════════════════════════════════════════════
+
+public/
+  └── images/
+      └── bmw-m4-front.png  ← TARUH FOTO DI SINI!
+
+resources/
+  ├── js/
+  │   └── bmw-headlights.js  ← Sudah support foto
+  └── css/
+      └── bmw-headlights.css  ← Sudah ada styling
+
+═══════════════════════════════════════════════════════════════
+  🔧 JIKA FOTO BELUM ADA
+═══════════════════════════════════════════════════════════════
+
+Tidak masalah! Code sudah handle fallback:
+- Akan pakai CSS headlights
+- Semua animasi tetap jalan
+- Tinggal tambah foto nanti
+
+═══════════════════════════════════════════════════════════════
+  ✨ KEUNGGULAN FOTO VS CSS
+═══════════════════════════════════════════════════════════════
+
+FOTO:
+✓ 100% realistic (foto asli BMW M4)
+✓ Detail lengkap (reflections, textures)
+✓ Instant recognition (iconic BMW look)
+✓ Professional appearance
+
+CSS:
+✓ No dependencies (no image file)
+✓ Fully customizable
+✓ Lightweight
+✓ Always works
+
+═══════════════════════════════════════════════════════════════
+  🚀 QUICK START
+═══════════════════════════════════════════════════════════════
+
+1. Download foto BMW M4 (yang kamu kirim)
+2. Remove.bg → remove background
+3. Save as: bmw-m4-front.png
+4. Taruh di: public/images/
+5. npm run build
+6. Ctrl+F5
+7. Enjoy realistic BMW M4 headlights! 🏁
+
+═══════════════════════════════════════════════════════════════
+
+ATAU skip foto dulu, fallback CSS tetap keren! 💡
+
+═══════════════════════════════════════════════════════════════

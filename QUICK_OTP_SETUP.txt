@@ -1,0 +1,90 @@
+═══════════════════════════════════════════════════════════
+  QUICK SETUP OTP SMS/WhatsApp - SMKN 4 Gallery
+═══════════════════════════════════════════════════════════
+
+📱 CARA CEPAT AKTIFKAN OTP SMS/WhatsApp:
+
+1️⃣ PILIHAN TERMUDAH - Fonnte (WhatsApp Gateway)
+   ────────────────────────────────────────────
+   • Daftar: https://fonnte.com
+   • Beli paket Rp 50.000 (dapat ~500 pesan WhatsApp)
+   • Copy token dari dashboard
+   • Buka file .env, tambahkan:
+     
+     FONNTE_TOKEN=isi_token_disini
+   
+   • Simpan dan test:
+     php artisan config:clear
+     php artisan test:sms 08123456789
+
+2️⃣ UNTUK TESTING/DEVELOPMENT (GRATIS)
+   ────────────────────────────────────
+   • OTP akan dikirim ke EMAIL
+   • OTP code ada di log: storage/logs/laravel.log
+   • Cari baris: "SMS OTP to +628xxxxx: 123456"
+   • Copy code 6 digit dan paste di form OTP
+
+3️⃣ CEK APAKAH OTP SMS BERFUNGSI:
+   ────────────────────────────────
+   php artisan test:sms 08123456789
+   
+   Cek WhatsApp kamu, harusnya ada pesan masuk!
+
+4️⃣ LIHAT LOG OTP (untuk debugging):
+   ────────────────────────────────────
+   Windows: type storage\logs\laravel.log | findstr "OTP"
+   Linux:   tail -f storage/logs/laravel.log | grep OTP
+
+═══════════════════════════════════════════════════════════
+
+⚠️ CATATAN PENTING:
+
+• Nomor HP format Indonesia (08xx, 62xx, atau +62xx)
+• OTP berlaku 10 menit
+• Untuk production, HAPUS baris 'otp_for_testing' di AuthController
+• Jika tidak setup SMS, OTP tetap dikirim ke EMAIL
+
+═══════════════════════════════════════════════════════════
+
+🎯 CARA PAKAI SAAT REGISTER:
+
+1. Isi form registrasi (nama, username, email, NOMOR HP, password)
+2. Klik "Register"
+3. Cek EMAIL atau WhatsApp kamu
+4. Masukkan kode OTP 6 digit
+5. Akun terverifikasi! ✅
+
+═══════════════════════════════════════════════════════════
+
+📞 TROUBLESHOOTING:
+
+Masalah: OTP tidak masuk ke WhatsApp
+Solusi:
+  ✓ Pastikan nomor HP diisi saat register
+  ✓ Cek .env ada FONNTE_TOKEN atau tidak
+  ✓ Cek saldo Fonnte
+  ✓ Cek log: storage/logs/laravel.log
+  ✓ Test command: php artisan test:sms [nomor]
+
+Masalah: Tidak ada nomor HP saat register
+Solusi:
+  ✓ Refresh halaman register
+  ✓ Clear browser cache (Ctrl+Shift+Del)
+  ✓ OTP akan dikirim ke EMAIL
+
+Masalah: Error SQL saat register  
+Solusi:
+  ✓ Sudah fixed! Field database sudah dibuat
+  ✓ Kalau masih error, run: php artisan migrate:fresh
+
+═══════════════════════════════════════════════════════════
+
+💡 TIPS:
+
+• Development: Pakai email saja (gratis!)
+• Production: Setup Fonnte untuk UX lebih baik
+• Budget: Rp 50rb cukup untuk 500+ registrasi user
+
+═══════════════════════════════════════════════════════════
+
+Untuk detail lengkap, baca: SMS_SETUP.md
