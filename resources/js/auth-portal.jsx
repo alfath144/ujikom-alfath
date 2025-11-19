@@ -361,6 +361,7 @@ const ButtonGlowEffect = ({ isActive, direction }) => {
             }}
         />
     );
+};
 
 export default function AuthPortal() {
     const [mode, setMode] = useState('login'); // 'login' or 'register'
@@ -673,242 +674,239 @@ export default function AuthPortal() {
         }
     };
 
-    // Mobile Version - Simple & Clean
-    if (isMobile) {
+    // Mobile Version - Simple stacked layout (only for login/register, not OTP)
+    if (isMobile && !isOtpMode) {
         return (
-            <div className="relative w-full min-h-screen overflow-x-hidden bg-gradient-to-br from-gray-900 via-black to-gray-900 flex items-center justify-center p-3 pt-24">
-                {/* Simple animated background */}
-                <div className="absolute inset-0 overflow-hidden">
-                    {[...Array(5)].map((_, i) => (
-                        <motion.div
-                            key={i}
-                            className="absolute rounded-full bg-cyan-500/10"
-                            style={{
-                                width: Math.random() * 100 + 30 + 'px',
-                                height: Math.random() * 100 + 30 + 'px',
-                                top: Math.random() * 100 + '%',
-                                left: Math.random() * 100 + '%',
-                            }}
-                            animate={{
-                                y: [0, -20, 0],
-                                opacity: [0.1, 0.2, 0.1],
-                            }}
-                            transition={{
-                                duration: Math.random() * 3 + 4,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                            }}
-                        />
-                    ))}
-                </div>
-
-                {/* Mobile Form Container */}
-                <motion.div 
-                    className="relative z-10 w-full max-w-sm px-2"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
+            <div className="relative w-full h-screen bg-black overflow-hidden">
+                {/* Big white circle header */}
+                <motion.div
+                    className="absolute -top-40 w-[170%] aspect-square rounded-full bg-gradient-to-br from-white to-gray-100 shadow-[0_20px_80px_rgba(0,0,0,0.4)] flex items-center justify-center"
+                    animate={{
+                        x: mode === 'login' ? '-24%' : '24%',
+                        scale: isTransitioning ? 2.1 : 1,
+                    }}
+                    transition={{ duration: isTransitioning ? 0.6 : 0.5, ease: porscheEasing }}
+                    style={{ zIndex: 10 }}
                 >
-                    {/* Logo/Header */}
-                    <div className="text-center mb-4">
-                        <motion.h1 
-                            className="text-2xl font-bold text-white mb-1"
-                            initial={{ scale: 0.9 }}
-                            animate={{ scale: 1 }}
+                    <div className="relative text-center px-8 max-w-xs w-full">
+                        <motion.h1
+                            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 tracking-tight"
+                            animate={typingComplete ? { scale: [1, 1.04, 1] } : {}}
+                            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                         >
-                            SMKN 4 Gallery
+                            <TypingText
+                                text={mode === 'login' ? 'Hello, Welcome!' : 'Welcome Back!'}
+                                onComplete={() => setTypingComplete(true)}
+                            />
                         </motion.h1>
-                        <p className="text-gray-400 text-xs">{mode === 'login' ? 'Welcome back!' : 'Create account'}</p>
-                    </div>
-
-                    {/* Tab Switcher */}
-                    <div className="flex gap-2 mb-4 bg-white/5 p-1 rounded-xl">
+                        <p className="text-gray-600 text-xs mb-3">
+                            {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}
+                        </p>
                         <button
-                            onClick={() => setMode('login')}
-                            className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                                mode === 'login' 
-                                    ? 'bg-cyan-500 text-white shadow-lg' 
-                                    : 'text-gray-400 hover:text-white'
-                            }`}
+                            type="button"
+                            onClick={switchMode}
+                            disabled={isTransitioning}
+                            className="px-6 py-2 border-2 border-gray-900 text-gray-900 rounded-xl text-xs font-semibold bg-white/90 hover:bg-gray-900 hover:text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed shadow-md"
                         >
-                            Login
-                        </button>
-                        <button
-                            onClick={() => setMode('register')}
-                            className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                                mode === 'register' 
-                                    ? 'bg-cyan-500 text-white shadow-lg' 
-                                    : 'text-gray-400 hover:text-white'
-                            }`}
-                        >
-                            Register
+                            {mode === 'login' ? 'Register' : 'Login'}
                         </button>
                     </div>
+                </motion.div>
 
-                    {/* Form Card */}
-                    <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 shadow-2xl border border-white/20">
-                        <AnimatePresence mode="wait">
-                            {mode === 'login' ? (
-                                <motion.form
-                                    key="login"
-                                    onSubmit={handleLoginSubmit}
-                                    className="space-y-3"
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: 20 }}
-                                >
-                                    <h2 className="text-lg font-bold text-white mb-4">Login to your account</h2>
-                                    
-                                    {loginError && (
-                                        <div className="bg-red-500/20 border border-red-500/50 text-red-200 px-3 py-2 rounded-lg text-xs">
-                                            {loginError}
-                                        </div>
-                                    )}
+                {/* Scrollable form area */}
+                <div className="relative z-20 w-full h-full overflow-y-auto pt-[55vh] pb-6 px-4">
+                    <div className="max-w-sm mx-auto">
+                        {/* Tab switcher */}
+                        <div className="flex gap-2 mb-4 bg-white/10 p-1 rounded-xl backdrop-blur-sm">
+                            <button
+                                type="button"
+                                onClick={() => setMode('login')}
+                                className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+                                    mode === 'login'
+                                        ? 'bg-cyan-500 text-white shadow-lg'
+                                        : 'text-gray-300 hover:text-white'
+                                }`}
+                            >
+                                Login
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setMode('register')}
+                                className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+                                    mode === 'register'
+                                        ? 'bg-cyan-500 text-white shadow-lg'
+                                        : 'text-gray-300 hover:text-white'
+                                }`}
+                            >
+                                Register
+                            </button>
+                        </div>
 
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Username or Email</label>
-                                        <input
-                                            type="text"
-                                            name="login"
-                                            required
-                                            className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                            placeholder="Enter username or email"
-                                        />
-                                    </div>
+                        {/* Form card */}
+                        <div className="bg-white/6 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border border-white/15">
+                            <AnimatePresence mode="wait">
+                                {mode === 'login' ? (
+                                    <motion.form
+                                        key="login-mobile"
+                                        onSubmit={handleLoginSubmit}
+                                        className="space-y-3"
+                                        initial={{ opacity: 0, x: -20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: 20 }}
+                                    >
+                                        <h2 className="text-lg font-bold text-white mb-3">Login</h2>
 
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Password</label>
-                                        <div className="relative">
+                                        {loginError && (
+                                            <div className="bg-red-500/20 border border-red-500/50 text-red-200 px-3 py-2 rounded-lg text-xs mb-1">
+                                                {loginError}
+                                            </div>
+                                        )}
+
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Username or Email</label>
                                             <input
-                                                type={showLoginPassword ? "text" : "password"}
+                                                type="text"
+                                                name="login"
+                                                required
+                                                className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
+                                                placeholder="Enter username or email"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Password</label>
+                                            <div className="relative">
+                                                <input
+                                                    type={showLoginPassword ? 'text' : 'password'}
+                                                    name="password"
+                                                    required
+                                                    className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
+                                                    placeholder="Enter password"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowLoginPassword(!showLoginPassword)}
+                                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm"
+                                                >
+                                                    {showLoginPassword ? '👁️' : '👁️‍🗨️'}
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div className="text-right">
+                                            <a href="/forgot-password" className="text-cyan-400 text-xs hover:underline">Forgot Password?</a>
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            disabled={isSubmitting}
+                                            className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-bold py-3 rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all disabled:opacity-50"
+                                        >
+                                            {isSubmitting ? 'Logging in...' : 'Login'}
+                                        </button>
+
+                                        <div className="text-center text-gray-400 text-[10px] mt-3">
+                                            or login with
+                                        </div>
+                                        <div className="flex gap-2 justify-center">
+                                            <button type="button" className="w-9 h-9 text-sm bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition">G</button>
+                                            <button type="button" className="w-9 h-9 text-sm bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition">f</button>
+                                            <button type="button" className="w-9 h-9 text-sm bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition">⚫</button>
+                                        </div>
+                                    </motion.form>
+                                ) : (
+                                    <motion.form
+                                        key="register-mobile"
+                                        onSubmit={handleRegisterSubmit}
+                                        className="space-y-3"
+                                        initial={{ opacity: 0, x: 20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: -20 }}
+                                    >
+                                        <h2 className="text-lg font-bold text-white mb-3">Create Account</h2>
+
+                                        {registerError && (
+                                            <div className="bg-red-500/20 border border-red-500/50 text-red-200 px-3 py-2 rounded-lg text-xs mb-1">
+                                                {registerError}
+                                            </div>
+                                        )}
+
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Name</label>
+                                            <input
+                                                type="text"
+                                                name="name"
+                                                required
+                                                className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
+                                                placeholder="Enter name"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Username</label>
+                                            <input
+                                                type="text"
+                                                name="username"
+                                                required
+                                                className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
+                                                placeholder="Choose username"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Email</label>
+                                            <input
+                                                type="email"
+                                                name="email"
+                                                required
+                                                className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
+                                                placeholder="Enter email"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Password</label>
+                                            <input
+                                                type={showRegisterPassword ? 'text' : 'password'}
                                                 name="password"
                                                 required
                                                 className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                                placeholder="Enter password"
+                                                placeholder="Create password"
                                             />
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowLoginPassword(!showLoginPassword)}
-                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm"
-                                            >
-                                                {showLoginPassword ? '👁️' : '👁️‍🗨️'}
-                                            </button>
                                         </div>
-                                    </div>
 
-                                    <div className="text-right">
-                                        <a href="/forgot-password" className="text-cyan-400 text-xs hover:underline">Forgot Password?</a>
-                                    </div>
-
-                                    <button
-                                        type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-bold py-3 rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all disabled:opacity-50"
-                                    >
-                                        {isSubmitting ? 'Logging in...' : 'Login'}
-                                    </button>
-
-                                    <div className="text-center text-gray-400 text-[10px] mt-3">
-                                        or login with
-                                    </div>
-                                    <div className="flex gap-2 justify-center">
-                                        <button type="button" className="w-10 h-10 text-sm bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition">G</button>
-                                        <button type="button" className="w-10 h-10 text-sm bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition">f</button>
-                                        <button type="button" className="w-10 h-10 text-sm bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition">⚫</button>
-                                    </div>
-                                </motion.form>
-                            ) : (
-                                <motion.form
-                                    key="register"
-                                    onSubmit={handleRegisterSubmit}
-                                    className="space-y-3"
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -20 }}
-                                >
-                                    <h2 className="text-lg font-bold text-white mb-4">Create new account</h2>
-                                    
-                                    {registerError && (
-                                        <div className="bg-red-500/20 border border-red-500/50 text-red-200 px-3 py-2 rounded-lg text-xs">
-                                            {registerError}
+                                        <div>
+                                            <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Confirm Password</label>
+                                            <input
+                                                type={showConfirmPassword ? 'text' : 'password'}
+                                                name="password_confirmation"
+                                                required
+                                                className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
+                                                placeholder="Confirm password"
+                                            />
                                         </div>
-                                    )}
 
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Name</label>
-                                        <input
-                                            type="text"
-                                            name="name"
-                                            required
-                                            className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                            placeholder="Enter name"
-                                        />
-                                    </div>
+                                        <button
+                                            type="submit"
+                                            disabled={isSubmitting}
+                                            className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-bold py-3 rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all disabled:opacity-50"
+                                        >
+                                            {isSubmitting ? 'Creating...' : 'Create Account'}
+                                        </button>
+                                    </motion.form>
+                                )}
+                            </AnimatePresence>
+                        </div>
 
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Username</label>
-                                        <input
-                                            type="text"
-                                            name="username"
-                                            required
-                                            className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                            placeholder="Choose username"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Email</label>
-                                        <input
-                                            type="email"
-                                            name="email"
-                                            required
-                                            className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                            placeholder="Enter email"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Password</label>
-                                        <input
-                                            type={showRegisterPassword ? "text" : "password"}
-                                            name="password"
-                                            required
-                                            className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                            placeholder="Create password"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-cyan-400 text-[10px] font-semibold mb-1.5 uppercase">Confirm Password</label>
-                                        <input
-                                            type={showConfirmPassword ? "text" : "password"}
-                                            name="password_confirmation"
-                                            required
-                                            className="w-full bg-white/5 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50"
-                                            placeholder="Confirm password"
-                                        />
-                                    </div>
-
-                                    <button
-                                        type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-bold py-3 rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all disabled:opacity-50"
-                                    >
-                                        {isSubmitting ? 'Creating...' : 'Create Account'}
-                                    </button>
-                                </motion.form>
-                            )}
-                        </AnimatePresence>
+                        <p className="text-center text-gray-500 text-[10px] mt-4">
+                            © 2024 SMKN 4 Gallery
+                        </p>
                     </div>
-
-                    <p className="text-center text-gray-500 text-[10px] mt-4">
-                        © 2024 SMKN 4 Gallery
-                    </p>
-                </motion.div>
+                </div>
             </div>
         );
     }
-    
+
     // Desktop Version - Keep Original Complex Design
     return (
         <div className="relative w-full h-screen overflow-hidden bg-black pt-20">

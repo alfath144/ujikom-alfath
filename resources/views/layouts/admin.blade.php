@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard') | SMKN 4 Gallery Management</title>
+    <title>@yield('title', 'Admin Dashboard') | NoirVault Management</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome with fallback -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -275,9 +275,17 @@
         
         /* Fix role badge to match theme */
         .sidebar .badge {
-            background: rgba(0, 188, 212, 0.2) !important;
-            color: #00bcd4 !important;
-            border: 1px solid rgba(0, 188, 212, 0.3) !important;
+            background: rgba(0, 188, 212, 0.35) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(0, 188, 212, 0.7) !important;
+        }
+
+        /* Ultra-specific override for sidebar role badge so page-level .badge rules (e.g. admin/komentar) cannot override it */
+        .sidebar .role-badge,
+        .sidebar .role-badge * {
+            background: rgba(0, 188, 212, 0.45) !important;
+            color: #ffffff !important;
+            border-color: rgba(0, 188, 212, 0.85) !important;
         }
         
         /* Fix dropdown styling */
@@ -353,13 +361,14 @@
             .main-content {
                 margin-left: 0;
             }
+            /* Hide legacy top-left toggle on mobile; use centered FAB instead */
             .sidebar-toggle {
-                display: block !important;
+                display: none !important;
             }
         }
         
         .sidebar-toggle {
-            display: none;
+            display: none !important;
             position: fixed;
             top: 15px;
             left: 15px;
@@ -406,6 +415,18 @@
             background: rgba(0, 188, 212, 1);
             transform: translateY(-50%) scale(1.1);
             box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+        }
+
+        /* On tablet/mobile: place FAB next to sidebar edge, centered vertically */
+        @media (max-width: 992px) {
+            .sidebar-fab {
+                left: 16px;
+            }
+
+            /* When sidebar is open, move FAB to the right edge of the sidebar (260px) */
+            .sidebar.show + .sidebar-fab {
+                left: 260px;
+            }
         }
         /* Premium Glassmorphism Stat Cards */
         .stat-card {
@@ -890,7 +911,101 @@
             backdrop-filter: blur(10px) !important;
             color: rgba(0, 0, 0, 0.87) !important;
         }
-        
+
+        /* Global admin action buttons (view / edit / delete / add) */
+        .btn-view-cyan {
+            background-color: #00bcd4 !important;
+            border-color: #00bcd4 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 188, 212, 0.35) !important;
+            transition: all 0.25s ease;
+        }
+        .btn-view-cyan i {
+            color: #ffffff !important;
+        }
+        .btn-view-cyan:hover,
+        .btn-view-cyan:focus {
+            background-color: #00a0b7 !important;
+            border-color: #0097a7 !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 14px rgba(0, 188, 212, 0.45) !important;
+            transform: translateY(-1px);
+        }
+        .btn-view-cyan:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(0, 188, 212, 0.3) !important;
+        }
+
+        .btn-edit-aqua {
+            background-color: #00d2b8 !important;
+            border-color: #00bca4 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 210, 184, 0.35) !important;
+            transition: all 0.25s ease;
+        }
+        .btn-edit-aqua i {
+            color: #ffffff !important;
+        }
+        .btn-edit-aqua:hover,
+        .btn-edit-aqua:focus {
+            background-color: #00b49a !important;
+            border-color: #009e86 !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 14px rgba(0, 180, 154, 0.45) !important;
+            transform: translateY(-1px);
+        }
+        .btn-edit-aqua:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(0, 255, 255, 0.3) !important;
+        }
+
+        .btn-delete-red {
+            background-color: #f44336 !important;
+            border-color: #f44336 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(244, 67, 54, 0.35) !important;
+            transition: all 0.25s ease;
+        }
+        .btn-delete-red i {
+            color: #ffffff !important;
+        }
+        .btn-delete-red:hover,
+        .btn-delete-red:focus {
+            background-color: #d32f2f !important;
+            border-color: #c62828 !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 14px rgba(244, 67, 54, 0.45) !important;
+            transform: translateY(-1px);
+        }
+        .btn-delete-red:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(244, 67, 54, 0.3) !important;
+        }
+
+        .btn-add-deepsky {
+            background-color: #00bfff !important;
+            border-color: #00bfff !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 191, 255, 0.4) !important;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+        .btn-add-deepsky i {
+            color: #ffffff !important;
+        }
+        .btn-add-deepsky:hover,
+        .btn-add-deepsky:focus {
+            background-color: #00a5db !important;
+            border-color: #0094c4 !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 14px rgba(0, 191, 255, 0.6) !important;
+            transform: translateY(-1px);
+        }
+        .btn-add-deepsky:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(0, 191, 255, 0.4) !important;
+        }
+
         /* Premium Text Colors */
         .text-muted {
             color: rgba(0, 0, 0, 0.6) !important;
@@ -1316,7 +1431,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center justify-content-center mb-2 admin-brand-container text-decoration-none">
                             <img src="{{ asset('images/logo_smkn4.png') }}" alt="SMKN 4 Logo" class="admin-logo me-2">
                             <div class="text-start">
-                                <h4 class="mb-0 admin-title">SMKN 4 GALLERY</h4>
+                                <h4 class="mb-0 admin-title">NoirVault</h4>
                                 <small class="text-white-50">Admin Panel</small>
                             </div>
                         </a>
@@ -1348,7 +1463,7 @@
                         <h6 class="mt-2 mb-1">{{ $displayName }}</h6>
                         <small class="text-white-50">{{ $currentUser ? $currentUser->email : 'admin@smkn4.com' }}</small>
                         <div class="mt-1">
-                            <span class="badge bg-light text-dark">{{ $displayRole }}</span>
+                            <span class="badge role-badge">{{ $displayRole }}</span>
                         </div>
                     </div>
 
@@ -1365,9 +1480,6 @@
                         </a>
                         <div class="collapse {{ (request()->routeIs('fotos.*') || request()->routeIs('galleries.*') || request()->routeIs('kategoris.*')) ? 'show' : '' }}" id="manageContents">
                             <nav class="nav flex-column ms-3">
-                                <a class="nav-link {{ request()->routeIs('fotos.*') ? 'active' : '' }}" href="{{ route('fotos.index') }}">
-                                    <i class="fas fa-images me-2"></i> Photos
-                                </a>
                                 <a class="nav-link {{ request()->routeIs('galleries.*') ? 'active' : '' }}" href="{{ route('galleries.index') }}">
                                     <i class="fas fa-folder me-2"></i> Galleries
                                 </a>
@@ -1376,29 +1488,23 @@
                                 </a>
                             </nav>
                         </div>
-                        <a class="nav-link d-flex justify-content-between align-items-center {{ (request()->routeIs('admin.komentar.*') || request()->routeIs('admin.reports.*')) ? 'active' : '' }}" data-bs-toggle="collapse" href="#manageCommunity" role="button" aria-expanded="{{ (request()->routeIs('admin.komentar.*') || request()->routeIs('admin.reports.*')) ? 'true' : 'false' }}" aria-controls="manageCommunity">
-                            <span><i class="fas fa-users me-2"></i> Manage Community/Interaction</span>
+                        <a class="nav-link d-flex justify-content-between align-items-center {{ (request()->routeIs('admin.komentar.*') || request()->routeIs('information.admin') || request()->routeIs('agenda.admin')) ? 'active' : '' }}" data-bs-toggle="collapse" href="#manageCommunity" role="button" aria-expanded="{{ (request()->routeIs('admin.komentar.*') || request()->routeIs('information.admin') || request()->routeIs('agenda.admin')) ? 'true' : 'false' }}" aria-controls="manageCommunity">
+                            <span><i class="fas fa-users me-2"></i> Manage Publication</span>
                             <i class="fas fa-chevron-down small"></i>
                         </a>
-                        <div class="collapse {{ (request()->routeIs('admin.komentar.*') || request()->routeIs('admin.reports.*')) ? 'show' : '' }}" id="manageCommunity">
+                        <div class="collapse {{ (request()->routeIs('admin.komentar.*') || request()->routeIs('information.admin') || request()->routeIs('agenda.admin')) ? 'show' : '' }}" id="manageCommunity">
                             <nav class="nav flex-column ms-3">
                                 <a class="nav-link {{ request()->routeIs('admin.komentar.*') ? 'active' : '' }}" href="{{ route('admin.komentar.index') }}">
                                     <i class="fas fa-comments me-2"></i> Manage Comments
                                 </a>
-                                <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
-                                    <i class="fas fa-flag me-2"></i> Manage Reports
+                                <a class="nav-link {{ request()->routeIs('information.admin') ? 'active' : '' }}" href="{{ route('information.admin') }}">
+                                    <i class="fas fa-info-circle me-2"></i> Manage Information
+                                </a>
+                                <a class="nav-link {{ request()->routeIs('agenda.admin') ? 'active' : '' }}" href="{{ route('agenda.admin') }}">
+                                    <i class="fas fa-calendar-alt me-2"></i> Manage Agenda
                                 </a>
                             </nav>
                         </div>
-                        <a class="nav-link d-flex justify-content-between align-items-center {{ request()->routeIs('admin.notifications.*') ? 'active' : '' }}" href="{{ route('admin.notifications.index') }}">
-                            <span><i class="fas fa-bell me-2"></i> Notifications</span>
-                        </a>
-                        <a class="nav-link {{ request()->routeIs('information.admin') ? 'active' : '' }}" href="{{ route('information.admin') }}">
-                            <i class="fas fa-info-circle me-2"></i> Manage Information
-                        </a>
-                        <a class="nav-link {{ request()->routeIs('agenda.admin') ? 'active' : '' }}" href="{{ route('agenda.admin') }}">
-                            <i class="fas fa-calendar-alt me-2"></i> Manage Agenda
-                        </a>
                         @php
                             // Check which guard is actually authenticated
                             $isAdmin = false;
@@ -1415,11 +1521,8 @@
                             }
                         @endphp
                         @if($isAdmin)
-                        <a class="nav-link {{ request()->routeIs('admin.management.*') ? 'active' : '' }}" href="{{ route('admin.management') }}">
+                        <a class="nav-link {{ (request()->routeIs('admin.management') || request()->routeIs('admin.management.*')) ? 'active' : '' }}" href="{{ route('admin.management') }}">
                             <i class="fas fa-user-shield me-2"></i> Management Admin
-                        </a>
-                        <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
-                            <i class="fas fa-users me-2"></i> Manage Users
                         </a>
                         @endif
                         <hr class="my-3">
@@ -1429,7 +1532,6 @@
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="settingsMenu">
                                 <li><a class="dropdown-item" href="#" onclick="openAdminProfileSettingsModal()"><i class="fas fa-user-edit me-2"></i>Profile Setting</a></li>
-                                <li><a class="dropdown-item disabled" href="#"><i class="fas fa-images me-2"></i>Gallery Settings (soon)</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <a class="dropdown-item text-danger" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

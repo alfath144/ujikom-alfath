@@ -91,7 +91,7 @@ class AgendaSeeder extends Seeder
                 'date' => Carbon::now()->addDays(40),
                 'time_start' => '09:00:00',
                 'time_end' => '17:00:00',
-                'location' => 'Gallery SMKN 4',
+                'location' => 'NoirVault Gallery',
                 'image' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
                 'created_by' => $admin->id
             ],

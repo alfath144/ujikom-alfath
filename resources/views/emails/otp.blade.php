@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <meta name="supported-color-schemes" content="light dark">
-    <title>OTP Verification - SMKN 4 Gallery</title>
+    <title>OTP Verification - NoirVault</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Base styles */
@@ -68,11 +68,12 @@
             justify-content: center;
             backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
         }
-        .logo svg {
-            width: 32px;
-            height: 32px;
-            fill: white;
+        .logo img {
+            max-width: 42px;
+            max-height: 42px;
+            display: block;
         }
         .header h1 {
             margin: 0;
@@ -327,14 +328,9 @@
         <div class="header">
             <div class="header-content">
                 <div class="logo">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
-                        <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
-                        <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
-                        <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
-                    </svg>
+                    <img src="{{ asset('images/logo_smkn4.png') }}" alt="NoirVault Logo">
                 </div>
-                <h1>SMKN 4 Gallery</h1>
+                <h1>NoirVault</h1>
                 <p>Email Verification</p>
             </div>
         </div>
@@ -342,7 +338,7 @@
         <div class="content">
             <p class="greeting">Hello, <strong>{{ $userName }}</strong>!</p>
             
-            <p class="description">Thank you for registering at SMKN 4 Gallery. To complete your registration and activate your account, please use the One-Time Password (OTP) below:</p>
+            <p class="description">Thank you for registering at NoirVault. To complete your registration and activate your account, please use the One-Time Password (OTP) below:</p>
             
             <div class="otp-box">
                 <div class="otp-label">Verification Code</div>
@@ -372,7 +368,7 @@
         </div>
         
         <div class="footer">
-            <div class="footer-brand">SMKN 4 Gallery</div>
+            <div class="footer-brand">NoirVault</div>
             <p>Your trusted digital photo gallery platform</p>
             <div class="footer-links">
                 <a href="http://127.0.0.1:8000/">Home</a>
@@ -381,7 +377,7 @@
                 <a href="#">Contact Support</a>
             </div>
             <p style="margin-top: 20px; font-size: 12px; color: #9ca3af;">
-                © 2025 SMKN 4 Gallery. All rights reserved.
+                © 2025 NoirVault. All rights reserved.
             </p>
         </div>
     </div>

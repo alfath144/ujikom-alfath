@@ -37,7 +37,7 @@ class KategoriController extends Controller
         Kategori::create($request->all());
 
         return redirect()->route('kategoris.index')
-            ->with('success', 'Kategori berhasil ditambahkan!');
+            ->with('success', 'Category created successfully!');
     }
 
     /**
@@ -72,7 +72,7 @@ class KategoriController extends Controller
         $kategori->update($request->all());
 
         return redirect()->route('kategoris.index')
-            ->with('success', 'Kategori berhasil diperbarui!');
+            ->with('success', 'Category updated successfully!');
     }
 
     /**
@@ -84,6 +84,6 @@ class KategoriController extends Controller
         $kategori->delete();
 
         return redirect()->route('kategoris.index')
-            ->with('success', 'Kategori berhasil dihapus!');
+            ->with('success', 'Category deleted successfully!');
     }
 }

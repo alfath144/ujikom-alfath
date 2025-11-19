@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'User Dashboard') - SMKN 4 Gallery</title>
+    <title>@yield('title', 'User Dashboard') - NoirVault</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome with fallback (SRI removed to prevent blocking due to mismatched digest) -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -300,7 +300,7 @@
                 <div class="p-3 pb-5">
                     <h4 class="text-center mb-4 d-flex align-items-center justify-content-center">
                         <img src="{{ asset('images/logo_smkn4.png') }}" alt="SMKN 4 Logo" class="sidebar-logo me-2">
-                        SMKN 4 Gallery
+                        NoirVault
                     </h4>
                     
                     <div class="text-center mb-4">
@@ -397,7 +397,7 @@
                                 }
                             @endphp
                             @if($isAdmin)
-                            <a class="nav-link {{ request()->routeIs('admin.management.*') ? 'active' : '' }}" href="{{ route('admin.management') }}">
+                            <a class="nav-link {{ (request()->routeIs('admin.management') || request()->routeIs('admin.management.*')) ? 'active' : '' }}" href="{{ route('admin.management') }}">
                                 <i class="fas fa-user-shield me-2"></i> Management Admin
                             </a>
                             @endif

@@ -17,7 +17,7 @@
         <!-- Header Section -->
         <div class="text-center mb-5">
             <h1 class="display-4 fw-bold text-primary">
-                <i class="fas fa-camera me-3"></i>Gallery SMKN 4
+                <i class="fas fa-camera me-3"></i>NoirVault
             </h1>
             <p class="lead text-muted">Jelajahi koleksi foto dan gallery terbaik dari SMKN 4</p>
         </div>

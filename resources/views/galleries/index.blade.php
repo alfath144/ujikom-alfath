@@ -141,7 +141,7 @@ body {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: white;
+        color: #ffffff !important;
         font-weight: bold;
         font-size: 1.2rem;
         backdrop-filter: blur(2px);

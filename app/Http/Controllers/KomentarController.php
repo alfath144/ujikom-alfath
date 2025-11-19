@@ -247,13 +247,40 @@ class KomentarController extends Controller
 
     /**
      * Delete comment by admin (can delete any comment)
+     * Also deletes all replies (cascade delete)
      */
     public function adminDestroy($id)
     {
-        $komentar = Komentar::findOrFail($id);
-        $komentar->delete();
+        try {
+            $komentar = Komentar::findOrFail($id);
+            
+            // Delete all replies first (cascade delete)
+            $replies = $komentar->replies;
+            foreach ($replies as $reply) {
+                // Recursively delete replies of replies if any
+                $this->deleteRepliesRecursively($reply);
+                $reply->delete();
+            }
+            
+            // Delete the parent comment
+            $komentar->delete();
 
-        return back()->with('success', 'Komentar berhasil dihapus!');
+            return back()->with('success', 'Comment and all its replies have been deleted successfully!');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Failed to delete comment: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Recursively delete all replies
+     */
+    private function deleteRepliesRecursively($komentar)
+    {
+        $replies = $komentar->replies;
+        foreach ($replies as $reply) {
+            $this->deleteRepliesRecursively($reply);
+            $reply->delete();
+        }
     }
 
     /**

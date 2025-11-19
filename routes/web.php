@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Foto;
 use App\Models\Kategori;
 use App\Models\User;
+use App\Models\UserLike;
+use App\Models\UserBookmark;
 
 // Routes untuk autentikasi (tidak perlu login)
 Route::get('/', function () {
@@ -45,8 +47,10 @@ Route::middleware(['auth:web'])->group(function () {
     })->name('user.home');
     
     Route::get('/user/galleries', function () {
+        $userId = auth()->id();
+
         $query = \App\Models\Gallery::with(['user', 'kategori'])
-            ->withCount(['fotos', 'likes', 'shares', 'komentar']);
+            ->withCount(['fotos', 'likes', 'shares', 'komentar', 'bookmarks']);
         
         if (request('kategori')) {
             $query->where('kategori_id', request('kategori'));
@@ -54,6 +58,23 @@ Route::middleware(['auth:web'])->group(function () {
         
         if (request('role')) {
             $query->where('role', request('role'));
+        }
+
+        if (request('search')) {
+            $query->where('nama', 'like', '%' . request('search') . '%');
+        }
+
+        // Interaction filter: liked/bookmarked for current user only
+        $interaction = request('interaction');
+        if ($interaction === 'liked' && $userId) {
+            $likedIds = UserLike::byUser($userId)
+                ->where('target_type', 'gallery')
+                ->pluck('target_id');
+            $query->whereIn('id', $likedIds);
+        } elseif ($interaction === 'bookmarked' && $userId) {
+            $bookmarkedIds = UserBookmark::byUser($userId)
+                ->pluck('gallery_id');
+            $query->whereIn('id', $bookmarkedIds);
         }
         
         $sort = request('sort', 'newest');
@@ -63,7 +84,8 @@ Route::middleware(['auth:web'])->group(function () {
             $query->orderBy('created_at', 'desc');
         }
         
-        $galleries = $query->paginate(12);
+        // 4 highlight + 9 standard = 13 per page
+        $galleries = $query->paginate(13);
         return view('public.galleries', compact('galleries'));
     })->name('user.galleries');
     
@@ -159,6 +181,11 @@ Route::get('/public/galleries', function () {
     if (request('role')) {
         $query->where('role', request('role'));
     }
+
+    // Search by gallery name if provided
+    if (request('search')) {
+        $query->where('nama', 'like', '%' . request('search') . '%');
+    }
     
     // Sort by newest or oldest
     $sort = request('sort', 'newest');
@@ -168,7 +195,8 @@ Route::get('/public/galleries', function () {
         $query->orderBy('created_at', 'desc');
     }
     
-    $galleries = $query->paginate(12);
+    // 4 highlight + 9 standard = 13 per page
+    $galleries = $query->paginate(13);
     return view('public.galleries', compact('galleries'));
 })->name('public.galleries');
 
@@ -480,6 +508,14 @@ Route::middleware(['petugas'])->group(function () {
     
     // Analytics
     Route::get('/admin/analytics', [\App\Http\Controllers\AnalyticsController::class, 'index'])->name('admin.analytics');
+    // Preview endpoints (from Reports tab) - allow GET/POST for safety
+    Route::match(['get', 'post'], '/admin/analytics/export/pdf', [\App\Http\Controllers\AnalyticsController::class, 'exportPdf'])->name('admin.analytics.export.pdf');
+    Route::match(['get', 'post'], '/admin/analytics/export/docx', [\App\Http\Controllers\AnalyticsController::class, 'exportDocx'])->name('admin.analytics.export.docx');
+    Route::match(['get', 'post'], '/admin/analytics/export/excel', [\App\Http\Controllers\AnalyticsController::class, 'exportExcel'])->name('admin.analytics.export.excel');
+    // Download endpoints (called from preview page button) - allow GET/POST
+    Route::match(['get', 'post'], '/admin/analytics/export/pdf/download', [\App\Http\Controllers\AnalyticsController::class, 'downloadPdf'])->name('admin.analytics.export.pdf.download');
+    Route::match(['get', 'post'], '/admin/analytics/export/docx/download', [\App\Http\Controllers\AnalyticsController::class, 'downloadDocx'])->name('admin.analytics.export.docx.download');
+    Route::match(['get', 'post'], '/admin/analytics/export/excel/download', [\App\Http\Controllers\AnalyticsController::class, 'downloadExcel'])->name('admin.analytics.export.excel.download');
     
     // Settings
     Route::get('/admin/settings', [\App\Http\Controllers\SettingsController::class, 'index'])->name('admin.settings.index');
@@ -557,7 +593,7 @@ Route::get('/user/settings/bookmarks', [\App\Http\Controllers\UserSettingsContro
     
     // Halaman Admin untuk Kelola Komentar
     Route::get('/admin/komentar', [KomentarController::class, 'adminIndex'])->name('admin.komentar.index');
-    Route::delete('/admin/komentar/{komentar}', [KomentarController::class, 'adminDestroy'])->name('admin.komentar.destroy');
+    Route::delete('/admin/komentar/{id}', [KomentarController::class, 'adminDestroy'])->name('admin.komentar.destroy');
     Route::get('/admin/komentar/{komentar}/replies', [KomentarController::class, 'adminReplies'])->name('admin.komentar.replies');
     Route::get('/admin/komentar/{komentar}/parent', [KomentarController::class, 'adminParent'])->name('admin.komentar.parent');
     
@@ -569,6 +605,17 @@ Route::get('/user/settings/bookmarks', [\App\Http\Controllers\UserSettingsContro
     Route::get('/admin/management', [AdminManagementController::class, 'index'])->name('admin.management');
     Route::post('/admin/approve-request/{id}', [AdminManagementController::class, 'approveRequest'])->name('admin.approve-request');
     Route::post('/admin/reject-request/{id}', [AdminManagementController::class, 'rejectRequest'])->name('admin.reject-request');
+
+    // Admin accounts management based on petugas_new table
+    // View details: available to both admin and super admin
+    Route::get('/admin/management/admins/{id}', [AdminManagementController::class, 'showAdmin'])->name('admin.management.admins.show');
+
+    // Create, update, and delete: restricted to super admin only
+    Route::middleware(['super_admin'])->group(function () {
+        Route::post('/admin/management/admins', [AdminManagementController::class, 'storeAdmin'])->name('admin.management.admins.store');
+        Route::put('/admin/management/admins/{id}', [AdminManagementController::class, 'updateAdmin'])->name('admin.management.admins.update');
+        Route::delete('/admin/management/admins/{id}', [AdminManagementController::class, 'destroyAdmin'])->name('admin.management.admins.destroy');
+    });
     
     // User Management Routes (Admin and Super Admin only)
     Route::get('/admin/users', [\App\Http\Controllers\Admin\UsersController::class, 'index'])->name('admin.users.index');

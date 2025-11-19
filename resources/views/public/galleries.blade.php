@@ -15,16 +15,20 @@
         $currentUrl = request()->url();
         $currentPath = request()->path();
         
+        // Preserve current query string for redirects so filters stay applied
+        $queryString = request()->getQueryString();
+        $querySuffix = $queryString ? ('?' . $queryString) : '';
+        
         // Determine correct URL based on authentication status
         $shouldRedirect = false;
         $redirectUrl = '';
         
         if ($isAuthenticated && $currentPath === 'public/galleries') {
             $shouldRedirect = true;
-            $redirectUrl = route('user.galleries');
+            $redirectUrl = route('user.galleries') . $querySuffix;
         } elseif (!$isAuthenticated && $currentPath === 'user/galleries') {
             $shouldRedirect = true;
-            $redirectUrl = route('public.galleries');
+            $redirectUrl = route('public.galleries') . $querySuffix;
         }
         
         $sharedPhoto = null;
@@ -49,37 +53,37 @@
     @if($sharedPhoto)
         <!-- Open Graph Meta Tags for Social Media Preview -->
         <meta property="og:type" content="article">
-        <meta property="og:title" content="{{ $sharedPhoto->judul }} - SMKN 4 Gallery">
-        <meta property="og:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from SMKN 4 Gallery', 200) }}">
+        <meta property="og:title" content="{{ $sharedPhoto->judul }} - NoirVault">
+        <meta property="og:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from NoirVault', 200) }}">
         <meta property="og:image" content="{{ $sharedPhoto->image_url ?? asset('storage/' . $sharedPhoto->foto) }}">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta property="og:url" content="{{ url()->current() }}?photo={{ $sharedPhoto->id }}">
-        <meta property="og:site_name" content="SMKN 4 Gallery">
+        <meta property="og:site_name" content="NoirVault">
         
         <!-- Twitter Card Meta Tags -->
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{{ $sharedPhoto->judul }} - SMKN 4 Gallery">
-        <meta name="twitter:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from SMKN 4 Gallery', 200) }}">
+        <meta name="twitter:title" content="{{ $sharedPhoto->judul }} - NoirVault">
+        <meta name="twitter:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from NoirVault', 200) }}">
         <meta name="twitter:image" content="{{ $sharedPhoto->image_url ?? asset('storage/' . $sharedPhoto->foto) }}">
         
         <!-- Additional Meta Tags -->
-        <meta name="description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from SMKN 4 Gallery', 160) }}">
+        <meta name="description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from NoirVault', 160) }}">
         <meta name="author" content="{{ $sharedPhoto->uploader_name }}">
         
-        <title>{{ $sharedPhoto->judul }} - SMKN 4 Gallery</title>
+        <title>{{ $sharedPhoto->judul }} - NoirVault</title>
     @else
         <!-- Default Meta Tags -->
         <meta property="og:type" content="website">
-        <meta property="og:title" content="SMKN 4 Gallery - Semua Gallery">
+        <meta property="og:title" content="NoirVault - Semua Gallery">
         <meta property="og:description" content="Discover and share precious moments in our digital gallery. Explore amazing photos and galleries from SMKN 4 community.">
         <meta property="og:image" content="{{ asset('images/og-default.jpg') }}">
         <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:site_name" content="SMKN 4 Gallery">
+        <meta property="og:site_name" content="NoirVault">
         
         <meta name="description" content="Discover and share precious moments in our digital gallery. Explore amazing photos and galleries from SMKN 4 community.">
         
-        <title>SMKN 4 Gallery - Semua Gallery</title>
+        <title>NoirVault - Semua Gallery</title>
     @endif
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -101,16 +105,9 @@
             --bg-light: #f5f5f5;
         }
         
-        /* Hide bookmark counts for privacy */
-        [data-action="bookmark"] span,
-        .gallery-bookmark-btn span {
-            display: none !important;
-        }
-        
         /* Fix bookmark button alignment */
         [data-action="bookmark"],
         .gallery-bookmark-btn {
-            gap: 0 !important;
             min-width: auto !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -2139,22 +2136,61 @@
             }
         }
 
-        /* Pagination */
+        /* Pagination wrapper: summary on first line, links on second line */
+        .pagination-box {
+            margin-top: 2.25rem;
+            text-align: center;
+        }
+        .pagination-summary {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pagination - compact & modern */
         .pagination {
-            margin-top: 3rem;
+            margin-top: 0.25rem;
             display: flex;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.3rem;
         }
 
         .pagination .page-link {
             background: var(--light);
-            border: 2px solid #ddd;
+            border: 1px solid #ddd;
             color: var(--dark);
-            padding: 0.7rem 1.2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            padding: 0.36rem 0.85rem;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            line-height: 1.2;
+            min-width: 2.35rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+        }
+
+        /* Previous / Next arrows: slightly narrower */
+        .pagination .page-item:first-child .page-link,
+        .pagination .page-item:last-child .page-link {
+            padding-inline: 0.6rem;
+            font-size: 0; /* hide text label */
+            position: relative;
+        }
+
+        .pagination .page-item:first-child .page-link::before,
+        .pagination .page-item:last-child .page-link::before {
+            display: inline-block;
+            font-size: 0.82rem;
+            line-height: 1;
+        }
+
+        .pagination .page-item:first-child .page-link::before {
+            content: '‹';
+        }
+
+        .pagination .page-item:last-child .page-link::before {
+            content: '›';
         }
 
         .pagination .page-link:hover,
@@ -2162,6 +2198,24 @@
             background: var(--primary);
             color: var(--light);
             border-color: var(--primary);
+            box-shadow: 0 6px 14px rgba(0, 188, 212, 0.25);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            opacity: 0.6;
+            box-shadow: none;
+        }
+
+        /* Extra compact on small screens */
+        @media (max-width: 576px) {
+            .pagination {
+                gap: 0.25rem;
+            }
+            .pagination .page-link {
+                padding: 0.3rem 0.7rem;
+                font-size: 0.82rem;
+                min-width: 2.1rem;
+            }
         }
 
         /* Empty State */
@@ -3483,7 +3537,7 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="{{ Auth::check() ? route('user.home') : route('home') }}">
                 <img src="{{ asset('images/logo_smkn4.png') }}" alt="SMKN 4 Logo" class="navbar-logo me-2">
-                SMKN 4 GALLERY
+                NoirVault
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -3563,7 +3617,14 @@
             <div class="filter-wrapper">
                 <h3 class="filter-title">FILTER & SORT</h3>
                 
-                <form id="filterForm" method="GET" action="{{ route('public.galleries') }}" class="filter-form">
+                @php
+                    // Use appropriate route for filter form based on current path
+                    $filterAction = ($currentPath === 'user/galleries')
+                        ? route('user.galleries')
+                        : route('public.galleries');
+                @endphp
+
+                <form id="filterForm" method="GET" action="{{ $filterAction }}" class="filter-form">
                     <!-- Real-time Search Input -->
                     <div class="search-input-wrapper">
                         <input type="text" 
@@ -3640,6 +3701,44 @@
                             </a>
                         </div>
                     </div>
+                    @if($currentPath === 'user/galleries')
+                    <div class="dropdown-filter">
+                        <button type="button" class="dropdown-toggle" id="interactionDropdown" onclick="toggleDropdown('interaction')">
+                            <i class="fas fa-heart me-2"></i>
+                            <span id="selectedInteractionText">
+                                @php
+                                    $interaction = request('interaction');
+                                    $interactionLabel = 'All Interactions';
+                                    if ($interaction === 'liked') {
+                                        $interactionLabel = 'Liked';
+                                    } elseif ($interaction === 'bookmarked') {
+                                        $interactionLabel = 'Bookmarked';
+                                    }
+                                @endphp
+                                {{ $interactionLabel }}
+                            </span>
+                            <i class="fas fa-chevron-down ms-2"></i>
+                        </button>
+                        <input type="hidden" name="interaction" id="selectedInteraction" value="{{ request('interaction') }}">
+                        <div class="dropdown-menu" id="interactionDropdownMenu">
+                            <a href="javascript:void(0)" onclick="selectInteraction('', 'All Interactions')" 
+                               class="dropdown-item {{ !request('interaction') ? 'active' : '' }}">
+                                <i class="fas fa-circle-notch me-2"></i>
+                                <span>All Interactions</span>
+                            </a>
+                            <a href="javascript:void(0)" onclick="selectInteraction('liked', 'Liked')" 
+                               class="dropdown-item {{ request('interaction') === 'liked' ? 'active' : '' }}">
+                                <i class="fas fa-heart me-2"></i>
+                                <span>Liked</span>
+                            </a>
+                            <a href="javascript:void(0)" onclick="selectInteraction('bookmarked', 'Bookmarked')" 
+                               class="dropdown-item {{ request('interaction') === 'bookmarked' ? 'active' : '' }}">
+                                <i class="fas fa-star me-2"></i>
+                                <span>Bookmarked</span>
+                            </a>
+                        </div>
+                    </div>
+                    @endif
                 </form>
             </div>
         </div>
@@ -3806,7 +3905,7 @@
                                         </div>
                                         <div class="gallery-meta-item gallery-bookmark-btn" data-gallery-id="{{ $gallery->id }}" data-action="bookmark">
                                             <i class="far fa-star"></i>
-                                            <span>0</span>
+                                            <span>{{ $gallery->bookmarks_count ?? 0 }}</span>
                                         </div>
                                         <div class="gallery-meta-item gallery-share-btn" data-gallery-id="{{ $gallery->id }}" data-action="share">
                                             <i class="fas fa-share-alt"></i>
@@ -3846,7 +3945,7 @@
                                         </div>
                                         <div class="interaction-item gallery-bookmark-btn" data-gallery-id="{{ $gallery->id }}" data-action="bookmark">
                                             <i class="far fa-star"></i>
-                                            <span class="interaction-count">0</span>
+                                            <span class="interaction-count">{{ $gallery->bookmarks_count ?? 0 }}</span>
                                             <span class="interaction-label">Bookmarks</span>
                                         </div>
                                         <div class="interaction-item gallery-comment-btn" data-gallery-id="{{ $gallery->id }}" data-action="comment">
@@ -3983,7 +4082,7 @@
                                 </p>
                                 <div class="standard-card-meta">
                                     <span class="gallery-like-btn" data-gallery-id="{{ $gallery->id }}" data-action="like"><i class="far fa-heart"></i><span>{{ $gallery->likes_count ?? 0 }}</span></span>
-                                    <span class="gallery-bookmark-btn" data-gallery-id="{{ $gallery->id }}" data-action="bookmark"><i class="far fa-star"></i><span>0</span></span>
+                                    <span class="gallery-bookmark-btn" data-gallery-id="{{ $gallery->id }}" data-action="bookmark"><i class="far fa-star"></i><span>{{ $gallery->bookmarks_count ?? 0 }}</span></span>
                                     <span class="gallery-share-btn" data-gallery-id="{{ $gallery->id }}" data-action="share"><i class="fas fa-share-alt"></i><span>{{ $gallery->shares_count ?? 0 }}</span></span>
                                     <span class="gallery-comment-btn" data-gallery-id="{{ $gallery->id }}" data-action="comment"><i class="fas fa-comment"></i><span>{{ $gallery->komentar_count ?? 0 }}</span></span>
                                 </div>
@@ -3995,8 +4094,13 @@
                 @endif
 
                 <!-- Pagination -->
-                <div class="pagination">
-                    {{ $galleries->appends(['kategori' => request('kategori'), 'sort' => request('sort'), 'role' => request('role')])->links() }}
+                <div class="pagination-box">
+                    <div class="pagination-summary">
+                        Showing {{ $galleries->firstItem() }} to {{ $galleries->lastItem() }} of {{ $galleries->total() }} results
+                    </div>
+                    <div class="pagination">
+                        {{ $galleries->appends(['kategori' => request('kategori'), 'sort' => request('sort'), 'role' => request('role')])->links('pagination::bootstrap-5') }}
+                    </div>
                 </div>
             @else
                 <div class="empty-state">
@@ -5715,6 +5819,8 @@
             const categoryButton = document.getElementById('categoryDropdown');
             const sortDropdown = document.getElementById('sortDropdownMenu');
             const sortButton = document.getElementById('sortDropdown');
+            const interactionDropdown = document.getElementById('interactionDropdownMenu');
+            const interactionButton = document.getElementById('interactionDropdown');
             
             // Check if the clicked dropdown is currently open
             let isCurrentlyOpen = false;
@@ -5729,6 +5835,10 @@
                 isCurrentlyOpen = sortButton.classList.contains('active');
                 currentDropdown = sortDropdown;
                 currentButton = sortButton;
+            } else if (type === 'interaction' && interactionButton && interactionDropdown) {
+                isCurrentlyOpen = interactionButton.classList.contains('active');
+                currentDropdown = interactionDropdown;
+                currentButton = interactionButton;
             }
             
             // Function to close dropdown with animation
@@ -5746,6 +5856,7 @@
             // Close all other dropdowns with animation
             if (type !== 'category') closeDropdown(categoryDropdown, categoryButton);
             if (type !== 'sort') closeDropdown(sortDropdown, sortButton);
+            if (type !== 'interaction' && interactionDropdown && interactionButton) closeDropdown(interactionDropdown, interactionButton);
             
             // If the clicked dropdown was open, close it with animation
             if (isCurrentlyOpen && currentDropdown && currentButton) {
@@ -5791,6 +5902,23 @@
             );
             
             // Submit form immediately to get sorted results from server
+            document.getElementById('filterForm').submit();
+        }
+        
+        function selectInteraction(value, text) {
+            const interactionInput = document.getElementById('selectedInteraction');
+            const interactionText = document.getElementById('selectedInteractionText');
+            if (interactionInput) {
+                interactionInput.value = value;
+            }
+            if (interactionText) {
+                interactionText.textContent = text;
+            }
+            const interactionDropdown = document.getElementById('interactionDropdownMenu');
+            const interactionButton = document.getElementById('interactionDropdown');
+            if (interactionDropdown && interactionButton) {
+                closeDropdownWithAnimation(interactionDropdown, interactionButton);
+            }
             document.getElementById('filterForm').submit();
         }
 
@@ -5951,6 +6079,8 @@
             const sortButton = document.getElementById('sortDropdown');
             const roleDropdown = document.getElementById('roleDropdownMenu');
             const roleButton = document.getElementById('roleDropdown');
+            const interactionDropdown = document.getElementById('interactionDropdownMenu');
+            const interactionButton = document.getElementById('interactionDropdown');
             
             if (!categoryButton.contains(e.target) && !categoryDropdown.contains(e.target)) {
                 if (categoryDropdown.classList.contains('show')) {
@@ -5967,6 +6097,12 @@
             if (!roleButton.contains(e.target) && !roleDropdown.contains(e.target)) {
                 if (roleDropdown.classList.contains('show')) {
                     closeDropdownWithAnimation(roleDropdown, roleButton);
+                }
+            }
+            
+            if (interactionButton && interactionDropdown && !interactionButton.contains(e.target) && !interactionDropdown.contains(e.target)) {
+                if (interactionDropdown.classList.contains('show')) {
+                    closeDropdownWithAnimation(interactionDropdown, interactionButton);
                 }
             }
         });
@@ -8489,18 +8625,19 @@
                     const countSpan = btn.querySelector('span');
                     if (countSpan) {
                         countSpan.textContent = countsData.likes_count;
+                        countSpan.style.display = '';
                     }
                 });
             }
             
-            // Update bookmark counts (HIDDEN - keep for admin analytics)
+            // Update bookmark counts (visible to users)
             if (countsData.bookmarks_count !== undefined) {
                 const bookmarkButtons = document.querySelectorAll(`[data-gallery-id="${galleryId}"][data-action="bookmark"], .gallery-bookmark-btn[data-gallery-id="${galleryId}"]`);
                 bookmarkButtons.forEach(btn => {
                     const countSpan = btn.querySelector('span');
                     if (countSpan) {
-                        // Hide count for privacy - show empty or icon only
-                        countSpan.style.display = 'none';
+                        countSpan.textContent = countsData.bookmarks_count;
+                        countSpan.style.display = '';
                     }
                 });
             }
@@ -8512,6 +8649,7 @@
                     const countSpan = btn.querySelector('span');
                     if (countSpan) {
                         countSpan.textContent = countsData.shares_count;
+                        countSpan.style.display = '';
                     }
                 });
             }

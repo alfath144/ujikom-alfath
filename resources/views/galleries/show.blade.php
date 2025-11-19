@@ -2,38 +2,48 @@
 
 @section('title', $gallery->nama)
 
-@section('page-title', 'Detail Gallery')
+@section('page-title', 'Gallery Details')
 
 @section('styles')
 <style>
+    /* Overall theme aligned with modern photo detail page */
+    body {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #00bcd4 100%) !important;
+        color: #212529 !important;
+    }
+
+    .main-content {
+        background: transparent !important;
+    }
+
+    .container-fluid {
+        background: transparent !important;
+    }
+
     .gallery-hero {
         position: relative;
-        height: 300px;
         border-radius: 15px;
         overflow: hidden;
         margin-bottom: 30px;
-    }
-    .gallery-hero img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        padding: 20px 24px;
     }
     .gallery-hero-overlay {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: linear-gradient(transparent, rgba(0,0,0,0.7));
-        color: white;
-        padding: 30px 20px 20px;
+        position: relative;
+        background: transparent;
+        color: #212529;
+        padding: 0;
     }
     .gallery-info {
-        background: #1a1a1a;
-        border: 1px solid #333;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(0, 188, 212, 0.2);
         border-radius: 15px;
         padding: 25px;
         margin-bottom: 30px;
-        color: white;
+        color: #212529;
+        box-shadow: 0 10px 30px rgba(0, 188, 212, 0.08);
     }
     .info-item {
         display: flex;
@@ -58,12 +68,12 @@
     }
     .info-content h6 {
         margin: 0;
-        color: white;
+        color: #212529;
         font-weight: 600;
     }
     .info-content p {
         margin: 0;
-        color: #ccc;
+        color: #6c757d;
     }
     .photo-grid {
         display: grid;
@@ -75,10 +85,10 @@
         position: relative;
         border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         transition: all 0.3s ease;
-        background: #1a1a1a;
-        border: 1px solid #333;
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
     }
     .photo-item:hover {
         transform: translateY(-5px);
@@ -116,11 +126,11 @@
         .photo-title {
             font-weight: 600;
             margin-bottom: 5px;
-            color: white;
+            color: #212529;
         }
         .photo-date {
             font-size: 0.9rem;
-            color: #ccc;
+            color: #6c757d;
         }
         .stats-grid {
             display: grid;
@@ -129,19 +139,19 @@
             margin-bottom: 30px;
         }
         .stat-card {
-            background: #1a1a1a;
-            border: 1px solid #333;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 188, 212, 0.2);
             border-radius: 12px;
             padding: 20px;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            color: #212529;
         }
         .stat-icon {
             width: 50px;
             height: 50px;
-            background: #000;
-            color: white;
+            background: #000000;
+            color: #ffffff;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -152,11 +162,11 @@
         .stat-number {
             font-size: 1.8rem;
             font-weight: 700;
-            color: white;
+            color: #212529;
             margin-bottom: 5px;
         }
         .stat-label {
-            color: #ccc;
+            color: #6c757d;
             font-weight: 500;
         }
         
@@ -191,37 +201,29 @@
             transition: opacity 0.3s ease;
         }
         
-        /* Dark theme for cards */
+        /* Light card overrides for admin theme */
         .card {
-            background: #1a1a1a !important;
-            border: 1px solid #333 !important;
-            color: white !important;
+            background: #ffffff !important;
+            border: 1px solid #e5e5e5 !important;
+            color: #212529 !important;
         }
         .card-header {
-            background: #2a2a2a !important;
-            border-bottom: 1px solid #333 !important;
-            color: white !important;
+            background: #f8f9fa !important;
+            border-bottom: 1px solid #e5e5e5 !important;
+            color: #212529 !important;
         }
         .card-body {
-            background: #1a1a1a !important;
-            color: white !important;
+            background: #ffffff !important;
+            color: #212529 !important;
         }
         
-        /* Dark theme for body */
-        body {
-            background: #1a1a1a !important;
-            color: white !important;
-        }
-        
-        /* Dark theme for text elements */
         .text-muted {
-            color: #ccc !important;
+            color: #6c757d !important;
         }
         
-        /* Dark theme for badges */
         .badge.bg-light {
-            background: #333 !important;
-            color: white !important;
+            background: #f8f9fa !important;
+            color: #212529 !important;
         }
     </style>
 @endsection
@@ -236,8 +238,8 @@
         @endif
 
         <!-- Gallery Header (no inline cover image) -->
-        <div class="gallery-hero bg-dark d-flex align-items-end">
-            <div class="w-100 gallery-hero-overlay" style="position: relative; background: transparent; color: inherit;">
+        <div class="gallery-hero d-flex align-items-end">
+            <div class="w-100 gallery-hero-overlay">
                 <div class="d-flex justify-content-between align-items-end">
                     <div>
                         <h1 class="mb-2">{{ $gallery->nama }}</h1>
@@ -248,14 +250,14 @@
                     <div class="d-flex gap-2">
                         @if($gallery->cover_image)
                             <button type="button" class="btn btn-primary" onclick="openCoverFullscreen()">
-                                <i class="fas fa-expand me-2"></i>Lihat Cover Fullscreen
+                                <i class="fas fa-expand me-2"></i>View Cover Fullscreen
                             </button>
                         @endif
                         <a href="{{ route('galleries.edit', $gallery->id) }}" class="btn btn-warning">
                             <i class="fas fa-edit me-2"></i>Edit Gallery
                         </a>
                         <a href="{{ route('galleries.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left me-2"></i>Kembali
+                            <i class="fas fa-arrow-left me-2"></i>Back
                         </a>
                     </div>
                 </div>
@@ -269,28 +271,28 @@
                     <i class="fas fa-images"></i>
                 </div>
                 <div class="stat-number">{{ $gallery->fotos->count() }}</div>
-                <div class="stat-label">Total Foto</div>
+                <div class="stat-label">Total Photos</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="fas fa-folder"></i>
                 </div>
                 <div class="stat-number">{{ $gallery->kategori->nama ?? 'N/A' }}</div>
-                <div class="stat-label">Kategori</div>
+                <div class="stat-label">Category</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="fas fa-user"></i>
                 </div>
                 <div class="stat-number">{{ $gallery->uploader_name }}</div>
-                <div class="stat-label">Pembuat</div>
+                <div class="stat-label">Created By</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon">
                     <i class="fas fa-calendar"></i>
                 </div>
                 <div class="stat-number">{{ $gallery->created_at->format('d/m/Y') }}</div>
-                <div class="stat-label">Dibuat</div>
+                <div class="stat-label">Created At</div>
             </div>
         </div>
 
@@ -310,11 +312,11 @@
                         <div class="col-md-6">
                             <div class="d-flex align-items-center mb-2">
                                 <i class="fas fa-user me-2 text-primary"></i>
-                                <span><strong>Dibuat oleh:</strong> {{ $gallery->uploader_name }}</span>
+                                <span><strong>Created by:</strong> {{ $gallery->uploader_name }}</span>
                 </div>
                             <div class="d-flex align-items-center mb-2">
                                 <i class="fas fa-tags me-2 text-primary"></i>
-                                <span><strong>Kategori:</strong> 
+                                <span><strong>Category:</strong> 
                                     <span class="badge bg-primary ms-1">{{ $gallery->kategori->nama ?? 'N/A' }}</span>
                                 </span>
                 </div>
@@ -322,11 +324,11 @@
                         <div class="col-md-6">
                             <div class="d-flex align-items-center mb-2">
                                 <i class="fas fa-calendar me-2 text-primary"></i>
-                                <span><strong>Tanggal dibuat:</strong> {{ $gallery->created_at->format('d M Y H:i') }}</span>
+                                <span><strong>Created at:</strong> {{ $gallery->created_at->format('d M Y H:i') }}</span>
                 </div>
                             <div class="d-flex align-items-center mb-2">
                                 <i class="fas fa-clock me-2 text-primary"></i>
-                                <span><strong>Terakhir diupdate:</strong> {{ $gallery->updated_at->format('d M Y H:i') }}</span>
+                                <span><strong>Last updated:</strong> {{ $gallery->updated_at->format('d M Y H:i') }}</span>
                 </div>
             </div>
                 </div>
@@ -336,21 +338,21 @@
                     <div class="d-flex flex-column gap-2">
                         @if($gallery->cover_image)
                             <button class="btn btn-primary" onclick="openCoverFullscreen()">
-                                <i class="fas fa-expand me-2"></i>Lihat Cover Fullscreen
+                                <i class="fas fa-expand me-2"></i>View Cover Fullscreen
                             </button>
                         @endif
                         <a href="{{ route('galleries.edit', $gallery->id) }}" class="btn btn-primary">
                             <i class="fas fa-edit me-2"></i>Edit Gallery
                         </a>
                         <a href="{{ route('galleries.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left me-2"></i>Kembali
+                            <i class="fas fa-arrow-left me-2"></i>Back
                         </a>
                         <form action="{{ route('galleries.destroy', $gallery->id) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger w-100" 
-                                    onclick="return confirm('Apakah Anda yakin ingin menghapus gallery ini?')">
-                                <i class="fas fa-trash me-2"></i>Hapus Gallery
+                                    onclick="return confirm('Are you sure you want to delete this gallery?')">
+                                <i class="fas fa-trash me-2"></i>Delete Gallery
                             </button>
                         </form>
                     </div>
@@ -364,10 +366,10 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">
                         <i class="fas fa-images me-2"></i>
-                        Foto dalam Gallery
+                        Photos in Gallery
                     </h4>
                     <span class="badge bg-light text-dark fs-6">
-                        {{ $gallery->fotos->count() }} foto
+                        {{ $gallery->fotos->count() }} photos
                     </span>
                 </div>
             </div>
@@ -378,7 +380,7 @@
                             <div class="photo-item">
                                 @if($foto->file_path)
                                     <img src="{{ $foto->image_url }}" 
-                                         alt="{{ $foto->judul ?? 'Foto' }}">
+                                         alt="{{ $foto->judul ?? 'Photo' }}">
                                 @else
                                     <div class="bg-light d-flex align-items-center justify-content-center" 
                                          style="height: 200px;">
@@ -389,7 +391,7 @@
                                 <!-- Read-only: remove overlay actions -->
                                 
                                 <div class="photo-info">
-                                    <div class="photo-title">{{ $foto->judul ?? 'Tanpa Judul' }}</div>
+                                    <div class="photo-title">{{ $foto->judul ?? 'Untitled' }}</div>
                                     <div class="photo-date">{{ $foto->created_at->format('d/m/Y') }}</div>
                                 </div>
                             </div>
@@ -398,11 +400,11 @@
                 @else
                     <div class="text-center py-5">
                         <i class="fas fa-images fa-3x text-muted mb-3"></i>
-                        <h5 class="text-muted">Belum ada foto</h5>
-                        <p class="text-muted">Gallery ini belum memiliki foto</p>
+                        <h5 class="text-muted">No photos yet</h5>
+                        <p class="text-muted">This gallery does not have any photos yet.</p>
                         <a href="{{ route('galleries.edit', $gallery->id) }}" class="btn btn-primary">
                             <i class="fas fa-plus me-2"></i>
-                            Tambah Foto
+                            Add Photo
                         </a>
                     </div>
                 @endif

@@ -31,6 +31,76 @@
     .agenda-thumbnail:hover {
         transform: scale(1.1);
     }
+
+    /* Force light theme for all modals on agenda admin page */
+    .modal-content {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+    }
+
+    /* Remove dark fade overlay for modals on this page only */
+    .modal-backdrop.show {
+        background-color: transparent !important;
+        opacity: 0 !important;
+    }
+
+    /* Custom action buttons for agenda_admin */
+    .btn-view-cyan {
+        background-color: #00bcd4;
+        border-color: #00bcd4;
+        color: #ffffff !important;
+    }
+    .btn-view-cyan i { color: #ffffff !important; }
+    .btn-view-cyan:hover {
+        background-color: #00a0b7;
+        border-color: #0097a7;
+        color: #ffffff !important;
+    }
+
+    .btn-edit-aqua {
+        background-color: #00d2b8;
+        border-color: #00bca4;
+        color: #ffffff !important;
+    }
+    .btn-edit-aqua i { color: #ffffff !important; }
+    .btn-edit-aqua:hover {
+        background-color: #00b49a;
+        border-color: #009e86;
+        color: #ffffff !important;
+    }
+
+    .btn-delete-red {
+        background-color: #f44336;
+        border-color: #f44336;
+        color: #ffffff !important;
+    }
+    .btn-delete-red i { color: #ffffff !important; }
+    .btn-delete-red:hover {
+        background-color: #d32f2f;
+        border-color: #c62828;
+        color: #ffffff !important;
+    }
+
+    .btn-add-deepsky {
+        background-color: #00bfff;
+        border-color: #00bfff;
+        color: #ffffff !important;
+        box-shadow: 0 4px 10px rgba(0, 191, 255, 0.4);
+    }
+    .btn-add-deepsky i { color: #ffffff !important; }
+    .btn-add-deepsky:hover {
+        background-color: #00a5db;
+        border-color: #0094c4;
+        color: #ffffff !important;
+        box-shadow: 0 6px 14px rgba(0, 191, 255, 0.6);
+    }
 </style>
 
 <script>
@@ -50,7 +120,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Agenda Management</h2>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#agendaModal" onclick="openCreateModal()">
+        <button class="btn btn-add-deepsky" data-bs-toggle="modal" data-bs-target="#agendaModal" onclick="openCreateModal()">
             <i class="fas fa-plus me-2"></i>Add New Agenda
         </button>
     </div>
@@ -137,13 +207,13 @@
                                     </small>
                                 </td>
                                 <td>
-                                    <button class="btn btn-sm btn-info" onclick="viewDetail({{ $agenda->id }})" title="View Detail">
+                                    <button class="btn btn-sm btn-view-cyan" onclick="viewDetail({{ $agenda->id }})" title="View Detail">
                                         <i class="fas fa-eye"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-warning" onclick="editAgenda({{ $agenda->id }})" title="Edit">
+                                    <button class="btn btn-sm btn-edit-aqua" onclick="editAgenda({{ $agenda->id }})" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-danger" onclick="deleteAgenda({{ $agenda->id }})" title="Delete">
+                                    <button class="btn btn-sm btn-delete-red" onclick="deleteAgenda({{ $agenda->id }})" title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </td>
@@ -169,7 +239,7 @@
 
 <!-- Agenda Modal -->
 <div class="modal fade" id="agendaModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="agendaModalLabel">Add New Agenda</h5>
@@ -251,7 +321,7 @@
 
 <!-- Detail Modal -->
 <div class="modal fade" id="detailModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-info text-white">
                 <h5 class="modal-title">Agenda Detail</h5>
@@ -270,7 +340,7 @@
 
 <!-- Categories Modal -->
 <div class="modal fade" id="categoriesModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Manage Categories</h5>
@@ -280,6 +350,26 @@
                 <button class="btn btn-sm btn-primary mb-3" onclick="openCategoryModal()">
                     <i class="fas fa-plus me-2"></i>Add Category
                 </button>
+                <div id="categoryFormContainer" class="card mb-3" style="display:none;">
+                    <div class="card-body">
+                        <form id="categoryForm">
+                            @csrf
+                            <input type="hidden" id="categoryId" name="category_id">
+                            <div class="mb-3">
+                                <label class="form-label">Category Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="categoryName" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="categoryDescription" name="description" rows="3"></textarea>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-secondary me-2" onclick="cancelCategoryForm()">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Category</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
                 <table class="table">
                     <thead>
                         <tr>
@@ -296,10 +386,10 @@
                                 <td>{{ $category->description }}</td>
                                 <td>{{ $category->agendas->count() }}</td>
                                 <td>
-                                    <button class="btn btn-sm btn-warning" onclick="editCategory({{ $category->id }})">
+                                    <button class="btn btn-sm btn-edit-aqua" onclick="editCategory({{ $category->id }})" title="Edit Category">
                                         <i class="fas fa-edit"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-danger" onclick="deleteCategory({{ $category->id }})">
+                                    <button class="btn btn-sm btn-delete-red" onclick="deleteCategory({{ $category->id }})" title="Delete Category">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </td>
@@ -515,6 +605,158 @@ function deleteAgenda(id) {
         } else {
             alert('Error: ' + data.message);
         }
+    });
+}
+
+const agendaCategoryApiBase = '/api/agenda-categories';
+
+function openCategoryModal() {
+    const container = document.getElementById('categoryFormContainer');
+    const form = document.getElementById('categoryForm');
+    if (!container || !form) return;
+    form.reset();
+    const idInput = document.getElementById('categoryId');
+    if (idInput) {
+        idInput.value = '';
+    }
+    container.style.display = 'block';
+    const nameInput = document.getElementById('categoryName');
+    if (nameInput) {
+        nameInput.focus();
+    }
+}
+
+function cancelCategoryForm() {
+    const container = document.getElementById('categoryFormContainer');
+    if (container) {
+        container.style.display = 'none';
+    }
+}
+
+function editCategory(id) {
+    const container = document.getElementById('categoryFormContainer');
+    const form = document.getElementById('categoryForm');
+    if (!container || !form) return;
+
+    fetch(`${agendaCategoryApiBase}/${id}`, {
+        headers: {
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        }
+    })
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+            return res.json();
+        })
+        .then(data => {
+            if (!data.success) {
+                alert(data.message || 'Failed to load category.');
+                return;
+            }
+            const category = data.data;
+            const idInput = document.getElementById('categoryId');
+            const nameInput = document.getElementById('categoryName');
+            const descInput = document.getElementById('categoryDescription');
+            if (idInput) idInput.value = category.id;
+            if (nameInput) nameInput.value = category.name || '';
+            if (descInput) descInput.value = category.description || '';
+            container.style.display = 'block';
+        })
+        .catch(err => {
+            console.error('Error loading category:', err);
+            alert('Failed to load category. Please try again.');
+        });
+}
+
+function deleteCategory(id) {
+    if (!confirm('Are you sure you want to delete this category? Agendas that use it may be affected.')) {
+        return;
+    }
+
+    fetch(`${agendaCategoryApiBase}/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Accept': 'application/json'
+        }
+    })
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+            return res.json();
+        })
+        .then(data => {
+            if (data.success) {
+                alert(data.message || 'Category deleted successfully.');
+                location.reload();
+            } else {
+                alert(data.message || 'Failed to delete category.');
+            }
+        })
+        .catch(err => {
+            console.error('Error deleting category:', err);
+            alert('Failed to delete category. Please try again.');
+        });
+}
+
+const categoryFormElement = document.getElementById('categoryForm');
+if (categoryFormElement) {
+    categoryFormElement.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const idInput = document.getElementById('categoryId');
+        const nameInput = document.getElementById('categoryName');
+        const descInput = document.getElementById('categoryDescription');
+
+        const id = idInput ? idInput.value : '';
+        const name = nameInput ? nameInput.value.trim() : '';
+        const description = descInput ? descInput.value.trim() : '';
+
+        if (!name) {
+            alert('Category name is required.');
+            return;
+        }
+
+        const payload = { name, description };
+        const method = id ? 'PUT' : 'POST';
+        const url = id ? `${agendaCategoryApiBase}/${id}` : agendaCategoryApiBase;
+
+        fetch(url, {
+            method,
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        })
+            .then(async res => {
+                const contentType = res.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await res.text();
+                    console.error('Non-JSON response:', text);
+                    throw new Error('Server returned non-JSON response. Please check console for details.');
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert(data.message || 'Category saved successfully.');
+                    location.reload();
+                } else {
+                    let msg = data.message || 'Failed to save category.';
+                    if (data.errors) {
+                        msg += '\n\n';
+                        for (let field in data.errors) {
+                            msg += data.errors[field].join(', ') + '\n';
+                        }
+                    }
+                    alert(msg);
+                }
+            })
+            .catch(err => {
+                console.error('Error saving category:', err);
+                alert('Failed to save category. Please try again.');
+            });
     });
 }
 

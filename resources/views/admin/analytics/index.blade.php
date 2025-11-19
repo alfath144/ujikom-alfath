@@ -151,6 +151,10 @@ body {
     color: white;
 }
 
+.content-card-icon i {
+    color: #ffffff;
+}
+
 /* List Items */
 .activity-list {
     list-style: none;
@@ -296,29 +300,151 @@ body {
     font-weight: 600;
     font-size: 0.9rem;
 }
+
+/* Analytics Tabs */
+#analytics-tab-nav {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 0.35rem;
+    display: inline-flex;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+#analytics-tab-nav .nav-link {
+    border-radius: 999px;
+    padding: 0.55rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+#analytics-tab-nav .nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#analytics-tab-nav .nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #00bcd4, #764ba2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+#analytics-tab-nav .nav-link i {
+    font-size: 1rem;
+}
+
+/* Report Export Buttons */
+.btn-export {
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: #ffffff !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-export:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    filter: brightness(1.05);
+}
+
+.btn-export:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.btn-export i {
+    font-size: 1.05rem;
+}
+
+.btn-export span {
+    color: #ffffff !important;
+}
+
+.btn-export * {
+    color: #ffffff !important;
+}
+
+.btn-export::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.28), transparent 55%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.btn-export:hover::before {
+    opacity: 1;
+}
+
+.btn-export-pdf {
+    background: linear-gradient(135deg, #d32f2f, #f44336);
+}
+
+.btn-export-docx {
+    background: linear-gradient(135deg, #1565c0, #1e88e5);
+}
+
+.btn-export-excel {
+    background: linear-gradient(135deg, #2e7d32, #43a047);
+}
 </style>
 @endsection
 
 @section('content')
-    <!-- Modern Header -->
-    <div class="modern-page-header">
-        <div>
-            <h1 class="page-title">
-                <i class="fas fa-chart-line me-3"></i>
-                Analytics Dashboard
-            </h1>
-            <p class="text-white-50 mb-0" style="font-size: 1.1rem;">
-                Monitor your gallery performance and statistics
-            </p>
-        </div>
+    <div class="mb-4">
+        <ul class="nav nav-pills" id="analytics-tab-nav">
+            <li class="nav-item">
+                <button type="button" class="nav-link active" id="analytics-tab-button" onclick="showAnalyticsTab('dashboard')">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Analytics
+                </button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link" id="reports-tab-button" onclick="showAnalyticsTab('reports')">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Reports
+                </button>
+            </li>
+        </ul>
     </div>
 
-    <!-- Welcome Banner -->
-    <div class="welcome-banner">
-        <div class="emoji">📊</div>
-        <h2>Welcome to Analytics!</h2>
-        <p>Here you can view comprehensive statistics and insights about your gallery system</p>
-    </div>
+    <div id="analytics-dashboard-section">
+        <!-- Modern Header -->
+        <div class="modern-page-header">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-chart-line me-3"></i>
+                    Analytics Dashboard
+                </h1>
+                <p class="text-white-50 mb-0" style="font-size: 1.1rem;">
+                    Monitor your gallery performance and statistics
+                </p>
+            </div>
+        </div>
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div class="emoji">📊</div>
+            <h2>Welcome to Analytics!</h2>
+            <p>Here you can view comprehensive statistics and insights about your gallery system</p>
+        </div>
 
     <!-- Stats Grid -->
     <div class="stats-grid">
@@ -808,10 +934,85 @@ body {
             </div>
         </div>
     </div>
+
+    </div> <!-- end #analytics-dashboard-section -->
+
+    <div id="analytics-reports-section" style="display: none;">
+        <div class="content-card">
+            <div class="content-card-header">
+                <div class="content-card-icon">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <h3 class="content-card-title">Reports</h3>
+            </div>
+
+            <h2 class="text-xl font-semibold">Export Reports</h2>
+            <p>Download detailed analytics reports in PDF, DOCX, or Excel format.</p>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button class="btn-export btn-export-pdf" type="button" onclick="exportPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Export PDF</span>
+                </button>
+                <button class="btn-export btn-export-docx" type="button" onclick="exportDOC()">
+                    <i class="fas fa-file-word"></i>
+                    <span>Export DOCX</span>
+                </button>
+                <button class="btn-export btn-export-excel" type="button" onclick="exportXLSX()">
+                    <i class="fas fa-file-excel"></i>
+                    <span>Export Excel</span>
+                </button>
+            </div>
+
+            <form id="export-pdf-form" action="{{ route('admin.analytics.export.pdf') }}" method="POST" class="d-none">
+                @csrf
+            </form>
+            <form id="export-docx-form" action="{{ route('admin.analytics.export.docx') }}" method="POST" class="d-none">
+                @csrf
+            </form>
+            <form id="export-excel-form" action="{{ route('admin.analytics.export.excel') }}" method="POST" class="d-none">
+                @csrf
+            </form>
+        </div>
+    </div>
 @endsection
 
 @section('scripts')
 <script>
+function showAnalyticsTab(tab) {
+    const dashboardSection = document.getElementById('analytics-dashboard-section');
+    const reportsSection = document.getElementById('analytics-reports-section');
+    const dashboardBtn = document.getElementById('analytics-tab-button');
+    const reportsBtn = document.getElementById('reports-tab-button');
+
+    if (tab === 'reports') {
+        if (dashboardSection) dashboardSection.style.display = 'none';
+        if (reportsSection) reportsSection.style.display = '';
+        if (dashboardBtn) dashboardBtn.classList.remove('active');
+        if (reportsBtn) reportsBtn.classList.add('active');
+    } else {
+        if (dashboardSection) dashboardSection.style.display = '';
+        if (reportsSection) reportsSection.style.display = 'none';
+        if (dashboardBtn) dashboardBtn.classList.add('active');
+        if (reportsBtn) reportsBtn.classList.remove('active');
+    }
+}
+
+function exportPDF() {
+    const form = document.getElementById('export-pdf-form');
+    if (form) form.submit();
+}
+
+function exportDOC() {
+    const form = document.getElementById('export-docx-form');
+    if (form) form.submit();
+}
+
+function exportXLSX() {
+    const form = document.getElementById('export-excel-form');
+    if (form) form.submit();
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Monthly Uploads Chart
     const monthlyCtx = document.getElementById('monthlyUploadsChart').getContext('2d');

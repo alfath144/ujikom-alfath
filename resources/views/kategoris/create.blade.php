@@ -1,8 +1,9 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Kategori')
+@section('title', 'Add Category')
 
-@section('page-title', 'Tambah Kategori')
+@section('page-title', 'Add Category')
+
 
 @section('content')
         <div class="row justify-content-center">
@@ -11,7 +12,7 @@
                     <div class="card-header">
                         <h3 class="mb-0">
                             <i class="fas fa-plus me-2"></i>
-                            Tambah Kategori Baru
+                            Add New Category
                         </h3>
                     </div>
                     <div class="card-body">
@@ -31,14 +32,14 @@
                             <div class="mb-3">
                                 <label for="nama" class="form-label">
                                     <i class="fas fa-tag me-2"></i>
-                                    Nama Kategori <span class="text-danger">*</span>
+                                    Category Name <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" 
                                        class="form-control @error('nama') is-invalid @enderror" 
                                        id="nama" 
                                        name="nama" 
                                        value="{{ old('nama') }}" 
-                                       placeholder="Masukkan nama kategori"
+                                       placeholder="Enter category name"
                                        required>
                                 @error('nama')
                                     <div class="invalid-feedback">
@@ -46,42 +47,42 @@
                                     </div>
                                 @enderror
                                 <div class="form-text">
-                                    Nama kategori yang akan ditampilkan kepada pengguna
+                                    Category name that will be shown to users
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="deskripsi" class="form-label">
                                     <i class="fas fa-align-left me-2"></i>
-                                    Deskripsi
+                                    Description
                                 </label>
                                 <textarea class="form-control @error('deskripsi') is-invalid @enderror" 
                                           id="deskripsi" 
                                           name="deskripsi" 
                                           rows="4" 
-                                          placeholder="Masukkan deskripsi kategori (opsional)">{{ old('deskripsi') }}</textarea>
+                                          placeholder="Enter category description (optional)">{{ old('deskripsi') }}</textarea>
                                 @error('deskripsi')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
                                 @enderror
                                 <div class="form-text">
-                                    Deskripsi singkat tentang kategori ini (maksimal 1000 karakter)
+                                    Short description about this category (maximum 1000 characters)
                                 </div>
                             </div>
 
                             <div class="d-flex justify-content-between">
                                 <a href="{{ route('kategoris.index') }}" class="btn btn-secondary">
                                     <i class="fas fa-arrow-left me-2"></i>
-                                    Kembali
+                                    Back
                                 </a>
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fas fa-save me-2"></i>
-                                    Simpan Kategori
+                                    Save Category
                                 </button>
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
-@endsection 
+@endsection

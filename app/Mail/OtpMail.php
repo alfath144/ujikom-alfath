@@ -33,7 +33,7 @@ class OtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your OTP Verification Code - SMKN 4 Gallery',
+            subject: 'Your OTP Verification Code - NoirVault',
         );
     }
 

@@ -277,25 +277,69 @@ Route::middleware(['web'])->group(function () {
     Route::delete('/agenda-categories/{id}', [AgendaCategoryController::class, 'destroy']);
 });
 
-// User Profile Update - Authenticated users only
+// User Profile Update - Authenticated users (user / admin / superadmin)
 Route::middleware(['web'])->post('/user/update-profile', function (Request $request) {
-    if (!Auth::check()) {
+    // Support both guards so admins/superadmins can also use this from the main site
+    $currentUser = null;
+    $guard = null;
+
+    if (Auth::guard('petugas')->check()) {
+        $currentUser = Auth::guard('petugas')->user();
+        $guard = 'petugas';
+    } elseif (Auth::guard('web')->check()) {
+        $currentUser = Auth::guard('web')->user();
+        $guard = 'web';
+    }
+
+    if (!$currentUser) {
         return response()->json(['error' => 'Unauthorized'], 401);
     }
-    
+
     try {
         $request->validate([
             'name' => 'required|string|max:255',
-            'username' => 'required|string|max:255|unique:users,username,' . Auth::id()
+            'username' => 'required|string|max:255',
         ]);
-        
-        $user = Auth::user();
-        $user->nama = $request->name;
-        $user->username = $request->username;
-        $user->save();
-        
+
+        $username = $request->username;
+
+        // Enforce global username uniqueness across users and petugas_new
+        $existingInUsers = DB::table('users')
+            ->where('username', $username);
+        if ($guard === 'web') {
+            $existingInUsers->where('id', '!=', $currentUser->id);
+        }
+
+        $existingInPetugas = DB::table('petugas_new')
+            ->where('username', $username);
+        if ($guard === 'petugas') {
+            $existingInPetugas->where('id', '!=', $currentUser->id);
+        }
+
+        if ($existingInUsers->exists() || $existingInPetugas->exists()) {
+            return response()->json([
+                'success' => false,
+                'errors' => ['username' => ['Username already exists']],
+            ], 422);
+        }
+
+        // Update the correct table based on where the account currently lives
+        if ($guard === 'petugas') {
+            DB::table('petugas_new')
+                ->where('id', $currentUser->id)
+                ->update([
+                    'name' => $request->name,
+                    'username' => $username,
+                    'updated_at' => now(),
+                ]);
+        } else {
+            $currentUser->nama = $request->name;
+            $currentUser->username = $username;
+            $currentUser->save();
+        }
+
         return response()->json(['success' => true, 'message' => 'Profile updated successfully']);
-        
+
     } catch (\Illuminate\Validation\ValidationException $e) {
         return response()->json([
             'success' => false,
@@ -312,12 +356,15 @@ Route::middleware(['web'])->post('/user/update-profile', function (Request $requ
 // Admin Profile Update - Admin/Petugas authenticated only
 Route::middleware(['web'])->post('/admin/update-profile', function (Request $request) {
     $user = null;
+    $guard = null;
     
     // Check both admin guards
     if (Auth::guard('petugas')->check()) {
         $user = Auth::guard('petugas')->user();
+        $guard = 'petugas';
     } elseif (Auth::guard('web')->check() && Auth::user()->isAdmin()) {
         $user = Auth::user();
+        $guard = 'web';
     }
     
     if (!$user) {
@@ -327,39 +374,44 @@ Route::middleware(['web'])->post('/admin/update-profile', function (Request $req
     try {
         $request->validate([
             'name' => 'required|string|max:255',
-            'username' => 'required|string|max:255'
+            'username' => 'required|string|max:255',
         ]);
+
+        $username = $request->username;
+
+        // Enforce global username uniqueness across users and petugas_new
+        $existingInUsers = DB::table('users')
+            ->where('username', $username);
+        if ($guard === 'web') {
+            $existingInUsers->where('id', '!=', $user->id);
+        }
+
+        $existingInPetugas = DB::table('petugas_new')
+            ->where('username', $username);
+        if ($guard === 'petugas') {
+            $existingInPetugas->where('id', '!=', $user->id);
+        }
+
+        if ($existingInUsers->exists() || $existingInPetugas->exists()) {
+            return response()->json([
+                'success' => false,
+                'errors' => ['username' => ['Username already exists']],
+            ], 422);
+        }
         
-        // For petugas table, check username uniqueness in petugas_new table
-        if (Auth::guard('petugas')->check()) {
-            $existingUser = DB::table('petugas_new')
-                ->where('username', $request->username)
-                ->where('id', '!=', $user->id)
-                ->first();
-                
-            if ($existingUser) {
-                return response()->json([
-                    'success' => false,
-                    'errors' => ['username' => ['Username already exists']]
-                ], 422);
-            }
-            
+        if ($guard === 'petugas') {
             // Update petugas_new table
             DB::table('petugas_new')
                 ->where('id', $user->id)
                 ->update([
                     'name' => $request->name,
-                    'username' => $request->username,
-                    'updated_at' => now()
+                    'username' => $username,
+                    'updated_at' => now(),
                 ]);
         } else {
-            // For regular users with admin role
-            $request->validate([
-                'username' => 'unique:users,username,' . $user->id
-            ]);
-            
+            // For regular users with admin role stored in users table
             $user->nama = $request->name;
-            $user->username = $request->username;
+            $user->username = $username;
             $user->save();
         }
         

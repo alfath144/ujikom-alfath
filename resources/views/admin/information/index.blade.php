@@ -11,7 +11,7 @@
                 <h2>
                     <i class="fas fa-info-circle text-primary"></i> Manage Information
                 </h2>
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addInfoModal">
+                <button class="btn btn-add-deepsky" data-bs-toggle="modal" data-bs-target="#addInfoModal">
                     <i class="fas fa-plus me-2"></i>Add New Information
                 </button>
             </div>
@@ -135,13 +135,13 @@
                                     </div>
                                 </div>
                                 <div class="card-footer bg-transparent">
-                                    <button class="btn btn-sm btn-outline-primary" onclick="viewInfo({{ $section->id }})">
+                                    <button class="btn btn-sm btn-view-cyan" onclick="viewInfo({{ $section->id }})">
                                         <i class="fas fa-eye me-1"></i>View
                                     </button>
-                                    <button class="btn btn-sm btn-outline-warning" onclick="editInfo({{ $section->id }})">
+                                    <button class="btn btn-sm btn-edit-aqua" onclick="editInfo({{ $section->id }})">
                                         <i class="fas fa-edit me-1"></i>Edit
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteInfo({{ $section->id }}, '{{ $section->title }}')">
+                                    <button class="btn btn-sm btn-delete-red" onclick="deleteInfo({{ $section->id }}, '{{ $section->title }}')">
                                         <i class="fas fa-trash me-1"></i>Delete
                                     </button>
                                 </div>
@@ -153,7 +153,7 @@
                     <div class="text-center py-5">
                         <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
                         <p class="text-muted">No information sections found for this category.</p>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addInfoModal" onclick="preSelectCategory('{{ $categoryKey }}')">
+                        <button class="btn btn-add-deepsky" data-bs-toggle="modal" data-bs-target="#addInfoModal" onclick="preSelectCategory('{{ $categoryKey }}')">
                             <i class="fas fa-plus me-2"></i>Add First Entry
                         </button>
                     </div>
@@ -167,7 +167,7 @@
 
 <!-- Add Information Modal -->
 <div class="modal fade" id="addInfoModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <form id="addInfoForm" enctype="multipart/form-data">
                 @csrf
@@ -296,7 +296,7 @@
 
 <!-- Edit Information Modal -->
 <div class="modal fade" id="editInfoModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <form id="editInfoForm" enctype="multipart/form-data">
                 @csrf
@@ -436,7 +436,7 @@
 
 <!-- View Information Modal -->
 <div class="modal fade" id="viewInfoModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="view_title"></h5>
@@ -513,8 +513,8 @@
     .file-input-label {
         display: block;
         padding: 12px 20px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        background: #000000;
+        color: #ffffff;
         border-radius: 8px;
         cursor: pointer;
         text-align: center;
@@ -523,10 +523,36 @@
         width: 100%;
         font-weight: 500;
     }
+    .file-input-label i {
+        color: #ffffff !important;
+    }
     .file-input-label:hover {
-        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        background: #111111;
         transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Add/Edit Information modals: internal scroll, footer always visible */
+    #addInfoModal .modal-content,
+    #editInfoModal .modal-content {
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #addInfoModal .modal-body,
+    #editInfoModal .modal-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    #addInfoModal .modal-footer,
+    #editInfoModal .modal-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        background-color: #ffffff !important;
     }
     
     /* Multiple Images Preview - Gallery Style */
@@ -796,6 +822,56 @@
         color: white;
         border-color: transparent;
     }
+
+    /* Custom action buttons for information_admin */
+    .btn-view-cyan {
+        background-color: #00bcd4;
+        border-color: #00bcd4;
+        color: #ffffff !important;
+    }
+    .btn-view-cyan i { color: #ffffff !important; }
+    .btn-view-cyan:hover {
+        background-color: #00a0b7;
+        border-color: #0097a7;
+        color: #ffffff !important;
+    }
+    .btn-edit-aqua {
+        background-color: #00d2b8;
+        border-color: #00bca4;
+        color: #ffffff !important;
+    }
+    .btn-edit-aqua i { color: #ffffff !important; }
+    .btn-edit-aqua:hover {
+        background-color: #00b49a;
+        border-color: #009e86;
+        color: #ffffff !important;
+    }
+
+    .btn-delete-red {
+        background-color: #f44336;
+        border-color: #f44336;
+        color: #ffffff !important;
+    }
+    .btn-delete-red i { color: #ffffff !important; }
+    .btn-delete-red:hover {
+        background-color: #d32f2f;
+        border-color: #c62828;
+        color: #ffffff !important;
+    }
+
+    .btn-add-deepsky {
+        background-color: #00bfff;
+        border-color: #00bfff;
+        color: #ffffff !important;
+        box-shadow: 0 4px 10px rgba(0, 191, 255, 0.4);
+    }
+    .btn-add-deepsky i { color: #ffffff !important; }
+    .btn-add-deepsky:hover {
+        background-color: #00a5db;
+        border-color: #0094c4;
+        color: #ffffff !important;
+        box-shadow: 0 6px 14px rgba(0, 191, 255, 0.6);
+    }
     
     /* Location and Contact Details */
     .location-details, .contact-details {
@@ -811,6 +887,34 @@
     
     .location-details i, .contact-details i {
         width: 25px;
+    }
+
+    /* Force light theme for all admin information modals (override theme-bw) */
+    #addInfoModal .modal-dialog .modal-content,
+    #editInfoModal .modal-dialog .modal-content,
+    #viewInfoModal .modal-dialog .modal-content {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border: 1px solid #dee2e6 !important;
+    }
+
+    #addInfoModal .modal-header,
+    #addInfoModal .modal-body,
+    #addInfoModal .modal-footer,
+    #editInfoModal .modal-header,
+    #editInfoModal .modal-body,
+    #editInfoModal .modal-footer,
+    #viewInfoModal .modal-header,
+    #viewInfoModal .modal-body,
+    #viewInfoModal .modal-footer {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+    }
+
+    /* Remove dark fade overlay for modals on this page only */
+    .modal-backdrop.show {
+        background-color: transparent !important;
+        opacity: 0 !important;
     }
 </style>
 @endsection
@@ -835,7 +939,7 @@ function preSelectCategory(category) {
     if (addInput) addInput.value = '';
     if (addLabel) {
         addLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Select Images';
-        addLabel.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        addLabel.style.background = '#000000';
     }
 }
 
@@ -850,11 +954,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (savedTab) {
         console.log('🔄 Restoring tab to:', savedTab);
         
-        // Use Bootstrap Tab API to properly activate tab
-        const tabTrigger = document.querySelector(`.nav-pills .nav-link[href="#${savedTab}"]`);
+        // Use Bootstrap Tab API to properly activate tab (support button tabs and link tabs)
+        const tabTrigger = document.querySelector(
+            `.nav-pills .nav-link[data-bs-target="#${savedTab}"], .nav-pills .nav-link[href="#${savedTab}"]`
+        );
         
         if (tabTrigger) {
-            // Use Bootstrap's Tab constructor
             const bsTab = new bootstrap.Tab(tabTrigger);
             bsTab.show();
             console.log('✅ Tab restored successfully to:', savedTab);
@@ -863,7 +968,7 @@ document.addEventListener('DOMContentLoaded', function() {
             sessionStorage.removeItem('activeInfoTab');
         } else {
             console.error('❌ Tab trigger not found for:', savedTab);
-            console.log('Available tabs:', Array.from(document.querySelectorAll('.nav-pills .nav-link')).map(el => el.getAttribute('href')));
+            console.log('Available tabs:', Array.from(document.querySelectorAll('.nav-pills .nav-link')).map(el => el.getAttribute('data-bs-target') || el.getAttribute('href')));
         }
     } else {
         console.log('ℹ️ No saved tab found, using default');
@@ -877,6 +982,29 @@ document.addEventListener('DOMContentLoaded', function() {
     // Setup form listeners
     setupFormListeners();
 });
+
+// Helper: save currently active information tab to sessionStorage
+function saveActiveInfoTab() {
+    const activeTab = document.querySelector('.nav-pills .nav-link.active');
+    console.log('🔍 Active tab element (save helper):', activeTab);
+    
+    if (!activeTab) {
+        console.warn('⚠️ No active tab found before saving');
+        return;
+    }
+
+    const target = activeTab.getAttribute('data-bs-target') || activeTab.getAttribute('href');
+    console.log('🔍 Active tab target:', target);
+
+    if (!target) {
+        console.warn('⚠️ No target (data-bs-target/href) found on active tab');
+        return;
+    }
+
+    const tabName = target.charAt(0) === '#' ? target.substring(1) : target;
+    sessionStorage.setItem('activeInfoTab', tabName);
+    console.log('💾 Saved active info tab:', tabName);
+}
 
 // Setup all form event listeners
 function setupFormListeners() {
@@ -914,24 +1042,7 @@ function setupFormListeners() {
             });
             
             // Save active tab before submit
-            const activeTab = document.querySelector('.nav-pills .nav-link.active');
-            console.log('🔍 Active tab element:', activeTab);
-            
-            if (activeTab) {
-                const href = activeTab.getAttribute('href');
-                console.log('🔍 Tab href:', href);
-                
-                if (href) {
-                    const tabName = href.substring(1);
-                    sessionStorage.setItem('activeInfoTab', tabName);
-                    console.log('💾 Saved tab before add:', tabName);
-                    console.log('✓ sessionStorage now contains:', sessionStorage.getItem('activeInfoTab'));
-                } else {
-                    console.warn('⚠️ No href found on active tab');
-                }
-            } else {
-                console.warn('⚠️ No active tab found before submit');
-            }
+            saveActiveInfoTab();
             
             // Log FormData contents for debugging
             console.log('📤 Uploading data...');
@@ -1015,24 +1126,7 @@ function setupFormListeners() {
             }
             
             // Save active tab before submit
-            const activeTab = document.querySelector('.nav-pills .nav-link.active');
-            console.log('🔍 Active tab element:', activeTab);
-            
-            if (activeTab) {
-                const href = activeTab.getAttribute('href');
-                console.log('🔍 Tab href:', href);
-                
-                if (href) {
-                    const tabName = href.substring(1);
-                    sessionStorage.setItem('activeInfoTab', tabName);
-                    console.log('💾 Saved tab before update:', tabName);
-                    console.log('✓ sessionStorage now contains:', sessionStorage.getItem('activeInfoTab'));
-                } else {
-                    console.warn('⚠️ No href found on active tab');
-                }
-            } else {
-                console.warn('⚠️ No active tab found before submit');
-            }
+            saveActiveInfoTab();
             
             // Log FormData contents for debugging
             console.log('📤 Updating data...');
@@ -1272,7 +1366,7 @@ async function editInfo(id) {
                 const editLabel = document.getElementById('editImagesLabel');
                 if (editLabel) {
                     editLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Select Additional Images';
-                    editLabel.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    editLabel.style.background = '#000000';
                 }
             }
             
@@ -1291,24 +1385,7 @@ async function deleteInfo(id, title) {
     console.log('Deleting info:', id);
     
     // Save active tab before delete
-    const activeTab = document.querySelector('.nav-pills .nav-link.active');
-    console.log('🔍 Active tab element:', activeTab);
-    
-    if (activeTab) {
-        const href = activeTab.getAttribute('href');
-        console.log('🔍 Tab href:', href);
-        
-        if (href) {
-            const tabName = href.substring(1);
-            sessionStorage.setItem('activeInfoTab', tabName);
-            console.log('💾 Saved tab before delete:', tabName);
-            console.log('✓ sessionStorage now contains:', sessionStorage.getItem('activeInfoTab'));
-        } else {
-            console.warn('⚠️ No href found on active tab');
-        }
-    } else {
-        console.warn('⚠️ No active tab found before delete');
-    }
+    saveActiveInfoTab();
     
     try {
         const response = await fetch(`/api/information/${id}`, {

@@ -16,7 +16,7 @@ class SmsService
         $phoneNumber = $this->formatPhoneNumber($phoneNumber);
         \Log::info("Formatted phone: {$phoneNumber}");
 
-        $message = "*SMKN 4 Gallery OTP*\n\n";
+        $message = "*NoirVault OTP*\n\n";
         $message .= "Kode OTP Anda: *{$otpCode}*\n\n";
         $message .= "Berlaku hingga: " . $expiresAt->format('H:i:s') . " WIB\n";
         $message .= "Valid selama 10 menit.\n\n";

@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Kategori')
+@section('title', 'Edit Category')
 
-@section('page-title', 'Edit Kategori')
+@section('page-title', 'Edit Category')
 
 @section('styles')
 <style>
@@ -32,7 +32,7 @@
                     <div class="card-header">
                         <h3 class="mb-0">
                             <i class="fas fa-edit me-2"></i>
-                            Edit Kategori: {{ $kategori->nama }}
+                            Edit Category: {{ $kategori->nama }}
                         </h3>
                     </div>
                     <div class="card-body">
@@ -49,16 +49,16 @@
                         <div class="info-box">
                             <h6 class="mb-2">
                                 <i class="fas fa-info-circle me-2 text-primary"></i>
-                                Informasi Kategori
+                                Category Information
                             </h6>
                             <p class="mb-1">
-                                <strong>Dibuat:</strong> {{ $kategori->created_at->format('d/m/Y H:i') }}
+                                <strong>Created at:</strong> {{ $kategori->created_at->format('d/m/Y H:i') }}
                             </p>
                             <p class="mb-1">
-                                <strong>Terakhir diupdate:</strong> {{ $kategori->updated_at->format('d/m/Y H:i') }}
+                                <strong>Last updated:</strong> {{ $kategori->updated_at->format('d/m/Y H:i') }}
                             </p>
                             <p class="mb-0">
-                                <strong>Jumlah foto:</strong> {{ $kategori->fotos->count() }} foto
+                                <strong>Photo count:</strong> {{ $kategori->fotos->count() }} photos
                             </p>
                         </div>
 
@@ -69,14 +69,14 @@
                             <div class="mb-3">
                                 <label for="nama" class="form-label">
                                     <i class="fas fa-tag me-2"></i>
-                                    Nama Kategori <span class="text-danger">*</span>
+                                    Category Name <span class="text-danger">*</span>
                                 </label>
                                 <input type="text" 
                                        class="form-control @error('nama') is-invalid @enderror" 
                                        id="nama" 
                                        name="nama" 
                                        value="{{ old('nama', $kategori->nama) }}" 
-                                       placeholder="Masukkan nama kategori"
+                                       placeholder="Enter category name"
                                        required>
                                 @error('nama')
                                     <div class="invalid-feedback">
@@ -84,43 +84,43 @@
                                     </div>
                                 @enderror
                                 <div class="form-text">
-                                    Nama kategori yang akan ditampilkan kepada pengguna
+                                    Category name that will be shown to users
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="deskripsi" class="form-label">
                                     <i class="fas fa-align-left me-2"></i>
-                                    Deskripsi
+                                    Description
                                 </label>
                                 <textarea class="form-control @error('deskripsi') is-invalid @enderror" 
                                           id="deskripsi" 
                                           name="deskripsi" 
                                           rows="4" 
-                                          placeholder="Masukkan deskripsi kategori (opsional)">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
+                                          placeholder="Enter category description (optional)">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
                                 @error('deskripsi')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
                                 @enderror
                                 <div class="form-text">
-                                    Deskripsi singkat tentang kategori ini (maksimal 1000 karakter)
+                                    Short description about this category (maximum 1000 characters)
                                 </div>
                             </div>
 
                             <div class="d-flex justify-content-between">
                                 <a href="{{ route('kategoris.show', $kategori->id) }}" class="btn btn-secondary">
                                     <i class="fas fa-arrow-left me-2"></i>
-                                    Kembali ke Detail
+                                    Back to Details
                                 </a>
                                 <div>
                                     <a href="{{ route('kategoris.index') }}" class="btn btn-outline-secondary me-2">
                                         <i class="fas fa-list me-2"></i>
-                                        Lihat Semua
+                                        View All
                                     </a>
                                     <button type="submit" class="btn btn-warning">
                                         <i class="fas fa-save me-2"></i>
-                                        Update Kategori
+                                        Update Category
                                     </button>
                                 </div>
                             </div>
@@ -128,4 +128,4 @@
                     </div>
                 </div>
             </div>
-@endsection 
+@endsection

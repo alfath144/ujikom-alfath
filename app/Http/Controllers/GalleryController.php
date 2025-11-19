@@ -11,26 +11,46 @@ use Illuminate\Support\Facades\Auth;
 
 class GalleryController extends Controller
 {
+    private function getAuthContext()
+    {
+        $userId = null;
+        $isSuperAdmin = false;
+
+        if (Auth::guard('web')->check()) {
+            $user = Auth::guard('web')->user();
+            $userId = $user->id;
+            if (method_exists($user, 'isSuperAdmin')) {
+                $isSuperAdmin = $user->isSuperAdmin();
+            }
+        } elseif (Auth::guard('petugas')->check()) {
+            $user = Auth::guard('petugas')->user();
+            $userId = $user->id;
+            if (method_exists($user, 'isSuperAdmin')) {
+                $isSuperAdmin = $user->isSuperAdmin();
+            }
+        }
+
+        return [$userId, $isSuperAdmin];
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'User not authenticated');
         }
         
         // Only show galleries owned by the current user (admin/super admin)
-        $galleries = Gallery::where('user_id', $userId)
-            ->with(['user', 'fotos', 'kategori'])
-            ->latest()
-            ->get();
+        $query = Gallery::with(['user', 'fotos', 'kategori'])->latest();
+        if (!$isSuperAdmin) {
+            $query->where('user_id', $userId);
+        }
+        $galleries = $query->get();
+
         return view('galleries.index', compact('galleries'));
     }
 
@@ -83,12 +103,8 @@ class GalleryController extends Controller
         }
 
         // Get current logged in user (check both guards)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'Silakan login terlebih dahulu.');
         }
 
@@ -145,7 +161,11 @@ class GalleryController extends Controller
             foreach ($existingPhotoIds as $index => $photoId) {
                 if ($photoId) {
                     // Only allow using photos that belong to the current user (admin/super admin)
-                    $foto = Foto::where('user_id', $userId)->find($photoId);
+                    $fotoQuery = Foto::where('id', $photoId);
+                    if (!$isSuperAdmin) {
+                        $fotoQuery->where('user_id', $userId);
+                    }
+                    $foto = $fotoQuery->first();
                     if ($foto) {
                         $foto->update(['gallery_id' => $gallery->id]);
                     }
@@ -174,19 +194,17 @@ class GalleryController extends Controller
     public function show(string $id)
     {
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'User not authenticated');
         }
         
         // Only allow viewing galleries owned by the current user (admin/super admin)
-        $gallery = Gallery::where('user_id', $userId)
-            ->with(['user', 'petugas', 'fotos', 'kategori', 'komentar.user'])
-            ->findOrFail($id);
+        $query = Gallery::with(['user', 'petugas', 'fotos', 'kategori', 'komentar.user']);
+        if (!$isSuperAdmin) {
+            $query->where('user_id', $userId);
+        }
+        $gallery = $query->findOrFail($id);
         
         // Set deskripsi foto yang kosong dengan deskripsi gallery
         foreach ($gallery->fotos as $foto) {
@@ -204,19 +222,17 @@ class GalleryController extends Controller
     public function edit(string $id)
     {
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'User not authenticated');
         }
         
         // Only allow editing galleries owned by the current user (admin/super admin)
-        $gallery = Gallery::where('user_id', $userId)
-            ->with(['fotos', 'kategori', 'petugas'])
-            ->findOrFail($id);
+        $query = Gallery::with(['fotos', 'kategori', 'petugas']);
+        if (!$isSuperAdmin) {
+            $query->where('user_id', $userId);
+        }
+        $gallery = $query->findOrFail($id);
         
         // Set deskripsi foto yang kosong dengan deskripsi gallery
         foreach ($gallery->fotos as $foto) {
@@ -256,17 +272,17 @@ class GalleryController extends Controller
         ]);
 
         // Get current logged in user (check both guards)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'Silakan login terlebih dahulu.');
         }
 
         // Only allow editing galleries owned by the current user (admin/super admin)
-        $gallery = Gallery::where('user_id', $userId)->findOrFail($id);
+        $galleryQuery = Gallery::query();
+        if (!$isSuperAdmin) {
+            $galleryQuery->where('user_id', $userId);
+        }
+        $gallery = $galleryQuery->findOrFail($id);
         
         \Log::info('Gallery found for update', [
             'gallery_id' => $gallery->id,
@@ -422,17 +438,17 @@ class GalleryController extends Controller
         ]);
         
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'User not authenticated');
         }
         
         // Only allow deleting galleries owned by the current user (admin/super admin)
-        $gallery = Gallery::where('user_id', $userId)->findOrFail($id);
+        $galleryQuery = Gallery::query();
+        if (!$isSuperAdmin) {
+            $galleryQuery->where('user_id', $userId);
+        }
+        $gallery = $galleryQuery->findOrFail($id);
         
         // Delete cover image
         if ($gallery->cover_image) {
@@ -442,7 +458,7 @@ class GalleryController extends Controller
         // Remove gallery_id from all photos (don't delete photos)
         // Only remove from photos owned by the current user
         foreach ($gallery->fotos as $foto) {
-            if ($foto->user_id === $userId) {
+            if ($isSuperAdmin || $foto->user_id === $userId) {
                 $foto->update(['gallery_id' => null]);
             }
         }
@@ -459,22 +475,24 @@ class GalleryController extends Controller
     public function removePhoto(Request $request, $galleryId, $photoId)
     {
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return back()->with('error', 'User not authenticated');
         }
         
         // Only allow removing photos that belong to the current user (admin/super admin)
         // First check if the gallery belongs to the current user
-        $gallery = Gallery::where('user_id', $userId)->findOrFail($galleryId);
+        $galleryQuery = Gallery::query();
+        if (!$isSuperAdmin) {
+            $galleryQuery->where('user_id', $userId);
+        }
+        $gallery = $galleryQuery->findOrFail($galleryId);
         
-        $foto = Foto::where('gallery_id', $galleryId)
-            ->where('user_id', $userId)
-            ->findOrFail($photoId);
+        $fotoQuery = Foto::where('gallery_id', $galleryId);
+        if (!$isSuperAdmin) {
+            $fotoQuery->where('user_id', $userId);
+        }
+        $foto = $fotoQuery->findOrFail($photoId);
         
         // Remove gallery_id from photo (don't delete the photo itself)
         $foto->update(['gallery_id' => null]);
@@ -493,22 +511,24 @@ class GalleryController extends Controller
         ]);
 
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return response()->json(['error' => 'User not authenticated'], 401);
         }
         
         // Only allow accessing galleries owned by the current user (admin/super admin)
-        $gallery = Gallery::where('user_id', $userId)->findOrFail($galleryId);
+        $galleryQuery = Gallery::query();
+        if (!$isSuperAdmin) {
+            $galleryQuery->where('user_id', $userId);
+        }
+        $gallery = $galleryQuery->findOrFail($galleryId);
         
         // Only update photos that belong to the current user (admin/super admin)
-        $updatedCount = Foto::where('user_id', $userId)
-            ->whereIn('id', $request->photo_ids)
-            ->update(['gallery_id' => $galleryId]);
+        $fotoQuery = Foto::whereIn('id', $request->photo_ids);
+        if (!$isSuperAdmin) {
+            $fotoQuery->where('user_id', $userId);
+        }
+        $updatedCount = $fotoQuery->update(['gallery_id' => $galleryId]);
         
         return response()->json([
             'success' => true,
@@ -522,25 +542,28 @@ class GalleryController extends Controller
     public function getAvailablePhotos($galleryId)
     {
         // Get current logged in user (admin/super admin)
-        $userId = null;
-        if (Auth::guard('web')->check()) {
-            $userId = Auth::guard('web')->id();
-        } elseif (Auth::guard('petugas')->check()) {
-            $userId = Auth::guard('petugas')->id();
-        } else {
+        [$userId, $isSuperAdmin] = $this->getAuthContext();
+        if (!$userId) {
             return response()->json(['error' => 'User not authenticated'], 401);
         }
         
         // Only allow accessing galleries owned by the current user (admin/super admin)
-        $gallery = Gallery::where('user_id', $userId)->findOrFail($galleryId);
+        $galleryQuery = Gallery::query();
+        if (!$isSuperAdmin) {
+            $galleryQuery->where('user_id', $userId);
+        }
+        $gallery = $galleryQuery->findOrFail($galleryId);
         
         // Get photos that don't belong to any gallery or belong to this gallery
         // BUT only photos uploaded by the current user (admin/super admin)
-        $availablePhotos = Foto::where('user_id', $userId)
-            ->where(function($query) use ($galleryId) {
+        $availablePhotosQuery = Foto::where(function($query) use ($galleryId) {
                 $query->whereNull('gallery_id')
                       ->orWhere('gallery_id', $galleryId);
-            })->with(['user', 'kategori'])->get();
+            })->with(['user', 'kategori']);
+        if (!$isSuperAdmin) {
+            $availablePhotosQuery->where('user_id', $userId);
+        }
+        $availablePhotos = $availablePhotosQuery->get();
         
         return response()->json($availablePhotos);
     }
@@ -552,20 +575,18 @@ class GalleryController extends Controller
     {
         try {
             // Get current logged in user (admin/super admin)
-            $userId = null;
-            if (Auth::guard('web')->check()) {
-                $userId = Auth::guard('web')->id();
-            } elseif (Auth::guard('petugas')->check()) {
-                $userId = Auth::guard('petugas')->id();
-            } else {
+            [$userId, $isSuperAdmin] = $this->getAuthContext();
+            if (!$userId) {
                 return response()->json(['error' => 'User not authenticated'], 401);
             }
             
             // Only get photos uploaded by the current user (admin/super admin)
-            $photos = Foto::where('user_id', $userId)
-                ->with(['user', 'kategori', 'gallery'])
-                ->orderBy('created_at', 'desc')
-                ->get();
+            $photosQuery = Foto::with(['user', 'kategori', 'gallery'])
+                ->orderBy('created_at', 'desc');
+            if (!$isSuperAdmin) {
+                $photosQuery->where('user_id', $userId);
+            }
+            $photos = $photosQuery->get();
             
             // Log untuk debugging
             \Log::info('Photos loaded for gallery selection', [

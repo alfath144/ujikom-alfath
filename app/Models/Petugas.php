@@ -48,7 +48,7 @@ class Petugas extends Authenticatable
     // Check if user is super admin
     public function isSuperAdmin(): bool
     {
-        return $this->role === 'super_admin';
+        return $this->role === 'super_admin' || $this->role === 'superadmin';
     }
 
     // Check if user is petugas

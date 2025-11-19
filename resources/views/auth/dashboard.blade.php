@@ -395,7 +395,7 @@ body::after {
                                             }
                                         @endphp
                                         <h1 class="welcome-title">Welcome, {{ $displayName }}!</h1>
-                                        <p class="text-muted mb-0" style="font-size: 1.1rem;">Here's an overview of your SMKN 4 Gallery management system</p>
+                                        <p class="text-muted mb-0" style="font-size: 1.1rem;">Here's an overview of your NoirVault management system</p>
                                     </div>
                                 </div>
                             </div>

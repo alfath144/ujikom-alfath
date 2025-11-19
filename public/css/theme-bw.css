@@ -166,6 +166,11 @@ a:hover, .nav-link:hover { color: var(--bw-accent) !important; }
   color: var(--bw-text) !important;
   border: 1px solid var(--bw-soft-border) !important;
 }
+.btn.report-download-btn,
+.report-download-btn span,
+.report-download-btn i {
+  color: #ffffff !important;
+}
 .btn:hover,
 .action-btn:hover,
 .interaction-btn:hover {
@@ -364,16 +369,23 @@ button[disabled], .interaction-btn[disabled] { opacity: .6 !important; }
 /* Admin Manage Comments page */
 .comment-card { background: var(--bw-surface) !important; border: 1px solid var(--bw-border) !important; box-shadow: var(--bw-shadow) !important; }
 .comment-card .card-header,
-.comment-header { background: linear-gradient(135deg, #222 0%, #1b1b1b 100%) !important; color: var(--bw-text) !important; border-bottom: 1px solid var(--bw-border) !important; }
-.comment-card .card-body { background: var(--bw-surface) !important; color: var(--bw-text) !important; }
-.comment-card .table thead th { background: #202020 !important; color: var(--bw-text) !important; }
-.comment-card .table tbody td { color: var(--bw-text) !important; border-color: var(--bw-border) !important; }
+.comment-header { background: linear-gradient(135deg, #222 0%, #1b1b1b 100%) !important; color: #ffffff !important; border-bottom: 1px solid var(--bw-border) !important; }
+.comment-card .card-body { background: var(--bw-surface) !important; color: #ffffff !important; }
+.comment-card .table thead th { background: #202020 !important; color: #ffffff !important; }
+.comment-card .table tbody td { color: #ffffff !important; border-color: var(--bw-border) !important; }
 .comment-card .table tbody tr:hover { background: #242424 !important; }
-.comment-card .comment-content { background: var(--bw-surface) !important; color: var(--bw-text) !important; border-left: 3px solid var(--bw-border) !important; }
+.comment-card .comment-content { background: var(--bw-surface) !important; color: #ffffff !important; border-left: 3px solid var(--bw-border) !important; }
 .comment-meta { color: var(--bw-text-muted) !important; }
-.avatar-sm { background: #2c2c2c !important; color: var(--bw-text) !important; }
+.avatar-sm { background: #2c2c2c !important; color: #ffffff !important; }
 .comment-reply-indicator,
-.comment-replies-count { background: #232323 !important; border-left: 3px solid var(--bw-border) !important; color: var(--bw-text) !important; }
+.comment-replies-count { background: #232323 !important; border-left: 3px solid var(--bw-border) !important; color: #ffffff !important; }
+
+/* Ensure likes badges inside comments are readable */
+.comment-card .table tbody td .badge.bg-light {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+  border-color: var(--bw-border) !important;
+}
 
 /* Admin replies/parent light modals */
 #repliesModal .modal-content,

@@ -8,67 +8,95 @@
 <style>
 /* Modern Ocean Theme - Create Gallery */
 body {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #00bcd4 100%) !important;
+}
+
+.main-content {
+    background: transparent !important;
+}
+
+.container-fluid {
+    background: transparent !important;
 }
 
 .modern-page-header {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(0, 188, 212, 0.2);
     border-radius: 20px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    box-shadow: 0 15px 40px rgba(0, 188, 212, 0.1);
+    animation: slideInUp 0.6s ease;
 }
 
 .page-title {
-    background: linear-gradient(135deg, #00bcd4, #87ceeb);
+    background: linear-gradient(135deg, #00bcd4, #1976d2);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    font-weight: 800;
-    font-size: 2.5rem;
+    font-weight: 700;
+    font-size: 2rem;
     margin-bottom: 0.5rem;
 }
 
 .modern-form-container {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border: 1px solid rgba(0, 188, 212, 0.2);
+    border-radius: 18px;
+    padding: 2.5rem;
+    box-shadow: 0 15px 40px rgba(0, 188, 212, 0.08);
+    animation: slideInUp 0.8s ease;
+    position: relative;
+}
+
+.modern-form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #00bcd4, #1976d2);
+    border-radius: 18px 18px 0 0;
 }
 
 /* Form Styling */
 .form-label {
-    color: white !important;
     font-weight: 600;
+    color: #333;
     margin-bottom: 0.75rem;
+    font-size: 1rem;
 }
 
 .form-control, .form-select {
-    background: rgba(255, 255, 255, 0.15) !important;
-    border: 2px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 12px !important;
-    color: white !important;
-    padding: 0.75rem 1rem !important;
+    border: 2px solid rgba(0, 188, 212, 0.2);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    color: #333 !important;
 }
 
 .form-control:focus, .form-select:focus {
-    background: rgba(255, 255, 255, 0.2) !important;
-    border-color: #00bcd4 !important;
-    color: white !important;
-    box-shadow: 0 0 0 0.2rem rgba(0, 188, 212, 0.25) !important;
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 0.2rem rgba(0, 188, 212, 0.25);
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-1px);
+    color: #333 !important;
 }
 
 .form-control::placeholder {
-    color: rgba(255, 255, 255, 0.6) !important;
+    color: #6c757d !important;
 }
 
 .form-text {
-    color: rgba(255, 255, 255, 0.8) !important;
+    color: #6c757d !important;
     font-size: 0.875rem;
 }
 
@@ -156,8 +184,8 @@ body {
     .file-input-label {
         display: block;
         padding: 12px 20px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        background: #000000;
+        color: #ffffff;
         border-radius: 8px;
         cursor: pointer;
         text-align: center;
@@ -166,7 +194,7 @@ body {
         width: 100%;
     }
     .file-input-label:hover {
-        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        background: #111111;
         transform: translateY(-2px);
     }
     .file-name {
@@ -960,37 +988,10 @@ body {
                                 </div>
                             </div>
 
-                            <!-- Add Existing Photos Section -->
-                            <div class="card mb-4">
-                                <div class="card-header">
-                                    <h5 class="mb-0">
-                                        <i class="fas fa-images me-2"></i>
-                                        Select Existing Photos
-                                    </h5>
-                                </div>
-                                <div class="card-body">
-                                    <div class="mb-3">
-                                        <label class="form-label">
-                                            <i class="fas fa-folder-open me-2"></i>
-                                            Photos from Collection <span class="text-muted">(Optional)</span>
-                                        </label>
-                                        
-                                        <!-- Photo Selection Button -->
-                                        <div class="file-input-wrapper">
-                                            <button type="button" class="file-input-label" id="selectPhotosBtn">
-                                                <i class="fas fa-images me-2"></i>
-                                                Select Photos from Collection
-                                            </button>
-                                        </div>
-                                        
-                                        <div class="form-text">
-                                            <strong>Select at least one photo</strong> - You can select existing photos, upload new photos, or combine both.
-                                        </div>
-                                        
-                                        <!-- Selected Existing Photos Preview -->
-                                        <div class="existing-photos-preview" id="existingPhotosPreview"></div>
-                                    </div>
-                                </div>
+                            <!-- Add Existing Photos Section (hidden for admin UI, kept only to avoid JS errors) -->
+                            <div style="display: none;">
+                                <button type="button" id="selectPhotosBtn"></button>
+                                <div id="existingPhotosPreview"></div>
                             </div>
 
                             <div class="d-flex justify-content-between mt-4">
@@ -1935,9 +1936,9 @@ body {
                 kategoriSelect.value = '';
             }
             
-            // If no cover image is provided, warn user that first photo will be used as cover
+            // If no cover image is provided, warn user that the latest photo will be used as cover
             if (coverImage === 0 && (newPhotos > 0 || existingPhotos > 0)) {
-                const confirmMessage = 'Anda belum memilih cover image. Foto pertama yang dipilih akan menjadi cover gallery. Lanjutkan?';
+                const confirmMessage = 'You have not selected a cover image. The most recent photo you added will be used as the gallery cover. Continue?';
                 if (!confirm(confirmMessage)) {
                     e.preventDefault();
                     return false;

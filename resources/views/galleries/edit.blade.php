@@ -6,10 +6,24 @@
 
 @section('styles')
 <style>
+    /* Align overall theme with modern photo edit page */
+    body {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #00bcd4 100%) !important;
+        color: #212529 !important;
+    }
+
+    .main-content {
+        background: transparent !important;
+    }
+
+    .container-fluid {
+        background: transparent !important;
+    }
+
     .btn-warning {
-        background: #000;
-        border: 2px solid #000;
-        color: white;
+        background: #ffc107;
+        border: 2px solid #ffc107;
+        color: #212529;
     }
     .btn-warning:hover {
         background: #333;
@@ -18,10 +32,11 @@
     }
     .info-box {
         background: #f8f9fa;
-        border-left: 4px solid #000;
+        border-left: 4px solid #00bcd4;
         padding: 15px;
-        border-radius: 5px;
+        border-radius: 8px;
         margin-bottom: 20px;
+        color: #212529;
     }
     .upload-area {
         border: 2px dashed #ddd;
@@ -654,35 +669,37 @@
         transform: scale(1.1);
     }
     .existing-photos {
-        background: #1a1a1a;
-        border: 1px solid #333;
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
         border-radius: 10px;
         padding: 20px;
         margin-bottom: 20px;
-        color: white;
-        }
-        .existing-photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .existing-photo-item {
-            position: relative;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .existing-photo-item img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-        }
-        .existing-photo-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+        color: #212529;
+    }
+    .existing-photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+    }
+    .existing-photo-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        background: #ffffff;
+    }
+    .existing-photo-item img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+    }
+    .existing-photo-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
             bottom: 0;
             background: rgba(0,0,0,0.7);
             color: white;
@@ -700,56 +717,69 @@
             gap: 8px;
         }
     
-    /* Form elements dark theme */
+    /* Light theme form elements (match photo edit page) */
     .form-control {
-        background: #2a2a2a !important;
-        border: 1px solid #333 !important;
-        color: white !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 2px solid rgba(0, 188, 212, 0.2) !important;
+        color: #333 !important;
+        border-radius: 12px !important;
+        padding: 0.75rem 1rem !important;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        font-size: 1rem;
     }
     
     .form-control:focus {
-        background: #2a2a2a !important;
-        border-color: #000 !important;
-        color: white !important;
-        box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.25) !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        border-color: #00bcd4 !important;
+        color: #333 !important;
+        box-shadow: 0 0 0 0.2rem rgba(0, 188, 212, 0.25) !important;
+        transform: translateY(-1px);
     }
     
     .form-select {
-        background: #2a2a2a !important;
-        border: 1px solid #333 !important;
-        color: white !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 2px solid rgba(0, 188, 212, 0.2) !important;
+        color: #333 !important;
+        border-radius: 12px !important;
+        padding: 0.75rem 1rem !important;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        font-size: 1rem;
     }
     
     .form-select:focus {
-        background: #2a2a2a !important;
-        border-color: #000 !important;
-        color: white !important;
-        box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.25) !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        border-color: #00bcd4 !important;
+        color: #333 !important;
+        box-shadow: 0 0 0 0.2rem rgba(0, 188, 212, 0.25) !important;
+        transform: translateY(-1px);
     }
     
     .form-label {
-        color: white !important;
+        color: #333 !important;
+        font-weight: 600;
     }
     
     .form-text {
-        color: #ccc !important;
+        color: #6c757d !important;
     }
     
     .card {
-        background: #1a1a1a !important;
-        border: 1px solid #333 !important;
-        color: white !important;
+        background: #ffffff !important;
+        border: 1px solid #e5e5e5 !important;
+        color: #212529 !important;
     }
     
     .card-header {
-        background: #2a2a2a !important;
-        border-bottom: 1px solid #333 !important;
-        color: white !important;
+        background: #f8f9fa !important;
+        border-bottom: 1px solid #e5e5e5 !important;
+        color: #212529 !important;
     }
     
     .card-body {
-        background: #1a1a1a !important;
-        color: white !important;
+        background: #ffffff !important;
+        color: #212529 !important;
     }
     
     /* Button styles to ensure clickability */
@@ -843,19 +873,20 @@
         z-index: 2 !important;
     }
     </style>
-</head>
-<body style="background: #1a1a1a; color: white;">
+@endsection
+
+@section('content')
     <div class="container mt-4">
         <div class="row justify-content-center">
             <div class="col-lg-10">
-                <div class="card" style="background: #1a1a1a; border: 1px solid #333; color: white;">
-                    <div class="card-header" style="background: #2a2a2a; border-bottom: 1px solid #333; color: white;">
-                        <h3 class="mb-0" style="color: white;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0">
                             <i class="fas fa-edit me-2"></i>
                             Edit Gallery: {{ $gallery->nama }}
                         </h3>
                     </div>
-                    <div class="card-body" style="background: #1a1a1a; color: white;">
+                    <div class="card-body">
                         @if ($errors->any())
                             <div class="alert alert-danger">
                                 <ul class="mb-0">
@@ -866,19 +897,19 @@
                             </div>
                         @endif
 
-                        <div class="info-box" style="background: #2a2a2a; border-left: 4px solid #000; color: white;">
-                            <h6 class="mb-2" style="color: white;">
-                                <i class="fas fa-info-circle me-2" style="color: #000;"></i>
-                                Informasi Gallery
+                        <div class="info-box">
+                            <h6 class="mb-2">
+                                <i class="fas fa-info-circle me-2 text-primary"></i>
+                                Gallery Information
                             </h6>
-                            <p class="mb-1" style="color: white;">
-                                <strong>Dibuat:</strong> {{ $gallery->created_at->format('d/m/Y H:i') }}
+                            <p class="mb-1">
+                                <strong>Created at:</strong> {{ $gallery->created_at->format('d/m/Y H:i') }}
                             </p>
-                            <p class="mb-1" style="color: white;">
-                                <strong>Terakhir diupdate:</strong> {{ $gallery->updated_at->format('d/m/Y H:i') }}
+                            <p class="mb-1">
+                                <strong>Last updated:</strong> {{ $gallery->updated_at->format('d/m/Y H:i') }}
                             </p>
-                            <p class="mb-0" style="color: white;">
-                                <strong>Jumlah foto saat ini:</strong> {{ $gallery->fotos->count() }} foto
+                            <p class="mb-0">
+                                <strong>Current photo count:</strong> {{ $gallery->fotos->count() }} photos
                             </p>
                         </div>
 
@@ -892,18 +923,17 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label for="nama" class="form-label" style="color: white;">
+                                        <label for="nama" class="form-label">
                                             <i class="fas fa-tag me-2"></i>
-                                            Nama Gallery <span class="text-danger">*</span>
+                                            Gallery Name <span class="text-danger">*</span>
                                         </label>
                                         <input type="text" 
                                                class="form-control @error('nama') is-invalid @enderror" 
                                                id="nama" 
                                                name="nama" 
                                                value="{{ old('nama', $gallery->nama) }}" 
-                                               placeholder="Masukkan nama gallery"
-                                               required
-                                               style="background: #2a2a2a; border: 1px solid #333; color: white;">
+                                               placeholder="Enter gallery name"
+                                               required>
                                         @error('nama')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -914,13 +944,13 @@
                                     <div class="mb-3">
                                         <label for="kategori_id" class="form-label">
                                             <i class="fas fa-folder me-2"></i>
-                                            Kategori <span class="text-danger">*</span>
+                                            Category <span class="text-danger">*</span>
                                         </label>
                                         <select class="form-select @error('kategori_id') is-invalid @enderror" 
                                                 id="kategori_id" 
                                                 name="kategori_id" 
                                                 required>
-                                            <option value="">Pilih Kategori</option>
+                                            <option value="">Select Category</option>
                                             @foreach($kategoris as $kategori)
                                                 <option value="{{ $kategori->id }}" 
                                                         {{ old('kategori_id', $gallery->kategori_id) == $kategori->id ? 'selected' : '' }}>
@@ -938,13 +968,13 @@
                                     <div class="mb-3">
                                         <label for="deskripsi" class="form-label">
                                             <i class="fas fa-align-left me-2"></i>
-                                            Deskripsi
+                                            Description
                                         </label>
                                         <textarea class="form-control @error('deskripsi') is-invalid @enderror" 
                                                   id="deskripsi" 
                                                   name="deskripsi" 
                                                   rows="4" 
-                                                  placeholder="Masukkan deskripsi gallery (opsional)">{{ old('deskripsi', $gallery->deskripsi) }}</textarea>
+                                                  placeholder="Enter gallery description (optional)">{{ old('deskripsi', $gallery->deskripsi) }}</textarea>
                                         @error('deskripsi')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -957,15 +987,15 @@
                                     <div class="mb-3">
                                         <label for="cover_image" class="form-label">
                                             <i class="fas fa-image me-2"></i>
-                                            Cover Image <span class="text-muted">(Opsional)</span>
+                                            Cover Image <span class="text-muted">(Optional)</span>
                                         </label>
                                         <div class="file-input-wrapper">
                                             <label for="cover_image" class="file-input-label" id="coverLabel">
                                                 <i class="fas fa-cloud-upload-alt me-2"></i>
                                                 @if($gallery->cover_image)
-                                                    Pilih Cover Image Lain
+                                                    Choose Another Cover Image
                                                 @else
-                                                    Pilih Cover Image
+                                                    Choose Cover Image
                                                 @endif
                                             </label>
                                             <input type="file" 
@@ -981,9 +1011,9 @@
                                             </div>
                                         @enderror
                                         <div class="form-text">
-                                            <strong>Cover Manual (Opsional):</strong> Upload gambar khusus untuk cover gallery (maksimal 30MB).<br>
-                                            <strong>Jika dikosongkan:</strong> Gallery akan otomatis menggunakan foto terakhir sebagai cover dan selalu update ke foto terbaru.<br>
-                                            <strong>Jika diisi:</strong> Cover manual akan tetap digunakan sampai Anda hapus atau ganti.
+                                            <strong>Manual Cover (Optional):</strong> Upload a custom image for this gallery cover (max 30MB).<br>
+                                            <strong>If left empty:</strong> The gallery will automatically use the latest photo as the cover and keep it updated.<br>
+                                            <strong>If filled:</strong> The manual cover will be used until you delete or replace it.
                                         </div>
                                         
                                         <!-- Cover Preview Grid -->
@@ -1007,12 +1037,12 @@
                                     <div class="mb-3">
                                         <label for="fotos" class="form-label">
                                             <i class="fas fa-images me-2"></i>
-                                            Upload Foto Baru <span class="text-muted">(Opsional)</span>
+                                            Upload New Photos <span class="text-muted">(Optional)</span>
                                         </label>
                                         <div class="file-input-wrapper">
                                             <label for="fotos" class="file-input-label" id="fotosLabel">
                                                 <i class="fas fa-cloud-upload-alt me-2"></i>
-                                                Pilih Foto Baru
+                                                Choose New Photos
                                             </label>
                                             <input type="file" 
                                                    class="form-control @error('fotos.*') is-invalid @enderror" 
@@ -1028,7 +1058,7 @@
                                             </div>
                                         @enderror
                                         <div class="form-text">
-                                            Upload foto baru untuk ditambahkan ke gallery (maksimal 30MB per foto). Opsional jika Anda sudah memilih foto yang sudah ada di bawah.
+                                            Upload new photos to add to this gallery (maximum 30MB per photo). Optional if you already select existing photos below.
                                         </div>
                                         
                                         <!-- Multiple Photos Preview -->
@@ -1037,37 +1067,10 @@
                                 </div>
                             </div>
 
-                            <!-- Add Existing Photos Section -->
-                            <div class="card mb-4">
-                                <div class="card-header">
-                                    <h5 class="mb-0">
-                                        <i class="fas fa-images me-2"></i>
-                                        Pilih Foto yang Sudah Ada
-                                    </h5>
-                                </div>
-                                <div class="card-body">
-                                    <div class="mb-3">
-                                        <label class="form-label">
-                                            <i class="fas fa-folder-open me-2"></i>
-                                            Foto dari Koleksi <span class="text-muted">(Opsional)</span>
-                                        </label>
-                                        
-                                        <!-- Photo Selection Button -->
-                                        <div class="file-input-wrapper">
-                                            <button type="button" class="file-input-label" id="selectPhotosBtn">
-                                                <i class="fas fa-images me-2"></i>
-                                                Pilih Foto dari Koleksi
-                                            </button>
-                                        </div>
-                                        
-                                        <div class="form-text">
-                                            <strong>Pilih minimal satu foto</strong> - Anda bisa memilih foto yang sudah ada, upload foto baru, atau kombinasi keduanya.
-                                        </div>
-                                        
-                                        <!-- Selected Existing Photos Preview -->
-                                        <div class="existing-photos-preview" id="existingPhotosPreview"></div>
-                                    </div>
-                                </div>
+                            <!-- Add Existing Photos Section (hidden for admin UI, kept only to avoid JS errors) -->
+                            <div style="display: none;">
+                                <button type="button" id="selectPhotosBtn"></button>
+                                <div id="existingPhotosPreview"></div>
                             </div>
 
                             <!-- Existing Photos Section -->
@@ -1075,14 +1078,14 @@
                                 <div class="existing-photos">
                                     <h5 class="mb-3">
                                         <i class="fas fa-images me-2"></i>
-                                        Foto yang Sudah Ada ({{ $gallery->fotos->count() }} foto)
+                                        Existing Photos ({{ $gallery->fotos->count() }} photos)
                                     </h5>
                                     <div class="existing-photo-grid">
                                         @foreach($gallery->fotos as $foto)
                                             <div class="existing-photo-item">
                                                 @if($foto->file_path)
                                                     <img src="{{ $foto->image_url }}" 
-                                                         alt="{{ $foto->judul ?? 'Foto' }}">
+                                                         alt="{{ $foto->judul ?? 'Photo' }}">
                                                 @else
                                                     <div class="bg-light d-flex align-items-center justify-content-center" 
                                                          style="height: 150px;">
@@ -1095,16 +1098,16 @@
                                                         <button type="button" class="btn btn-sm btn-info" onclick="previewFullscreen('{{ $foto->image_url }}')" title="Preview Fullscreen">
                                                             <i class="fas fa-expand"></i>
                                                         </button>
-                                                        <a href="#" class="btn btn-sm btn-secondary" title="Lihat Detail">
+                                                        <a href="#" class="btn btn-sm btn-secondary" title="View Details">
                                                             <i class="fas fa-eye"></i>
                                                         </a>
                                                         <form action="{{ route('galleries.removePhoto', ['gallery' => $gallery->id, 'photo' => $foto->id]) }}" 
                                                               method="POST" 
                                                               class="d-inline"
-                                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus foto ini dari gallery?')">
+                                                              onsubmit="return confirm('Are you sure you want to remove this photo from the gallery?')">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-sm btn-danger" title="Hapus Foto">
+                                                            <button type="submit" class="btn btn-sm btn-danger" title="Delete Photo">
                                                                 <i class="fas fa-trash"></i>
                                                             </button>
                                                         </form>
@@ -1115,7 +1118,7 @@
                                     </div>
                                     <div class="form-text mt-2">
                                         <i class="fas fa-info-circle me-1"></i>
-                                        Hover pada foto untuk melihat opsi aksi
+                                        Hover over a photo to see available actions
                                     </div>
                                 </div>
                             @endif
@@ -1123,12 +1126,12 @@
                             <div class="d-flex justify-content-between mt-4">
                                 <a href="{{ route('galleries.show', $gallery->id) }}" class="btn btn-secondary">
                                     <i class="fas fa-arrow-left me-2"></i>
-                                    Kembali ke Detail
+                                    Back to Details
                                 </a>
                                 <div>
                                     <a href="{{ route('galleries.index') }}" class="btn btn-outline-secondary me-2">
                                         <i class="fas fa-list me-2"></i>
-                                        Lihat Semua
+                                        View All
                                     </a>
                                     <button type="button" class="btn btn-primary" id="newUpdateBtn" onclick="updateGallery()">
                                         <i class="fas fa-save me-2"></i>
@@ -1150,7 +1153,7 @@
                     <div class="modal-header">
                         <h5 class="modal-title" id="photoSelectionModalLabel">
                             <i class="fas fa-images me-2"></i>
-                            Pilih Foto untuk Gallery
+                            Select Photos for Gallery
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
@@ -1159,9 +1162,9 @@
                         <div class="mb-4">
                             <h6 class="text-primary mb-3">
                                 <i class="fas fa-check-circle me-2"></i>
-                                Foto yang Tersedia
+                                Available Photos
                             </h6>
-                            <p class="text-muted mb-3">Pilih foto yang ingin ditambahkan ke gallery ini</p>
+                            <p class="text-muted mb-3">Select photos you want to add to this gallery</p>
                             <div class="row" id="availablePhotosContainer">
                                 <!-- Available photos will be loaded here -->
                             </div>
@@ -1171,9 +1174,9 @@
                         <div class="mb-4">
                             <h6 class="text-muted mb-3">
                                 <i class="fas fa-lock me-2"></i>
-                                Foto yang Sudah Berada di Gallery
+                                Photos Already in Gallery
                             </h6>
-                            <p class="text-muted mb-3">Foto-foto ini sudah ada di gallery ini atau digunakan di gallery lain</p>
+                            <p class="text-muted mb-3">These photos are already in this gallery or used in other galleries.</p>
                             <div class="row" id="unavailablePhotosContainer">
                                 <!-- Unavailable photos will be loaded here -->
                             </div>
@@ -1185,11 +1188,11 @@
                         <div class="d-flex justify-content-end w-100">
                             <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
                                 <i class="fas fa-times me-2"></i>
-                                Tutup
+                                Close
                             </button>
                             <button type="button" class="btn btn-primary" id="confirmPhotoSelection">
                                 <i class="fas fa-check me-2"></i>
-                                Konfirmasi Pilihan (<span id="selectedCount">0</span> foto)
+                                Confirm Selection (<span id="selectedCount">0</span> photos)
                             </button>
                         </div>
                     </div>
@@ -1237,7 +1240,7 @@
         // Get form
         const form = document.getElementById('galleryForm');
         if (!form) {
-            alert('Form tidak ditemukan!');
+            alert('Form not found!');
             return;
         }
         
@@ -1251,7 +1254,7 @@
             console.error('CRITICAL ERROR: Form action is WRONG!');
             console.error('Expected:', expectedAction);
             console.error('Got:', form.action);
-            alert('CRITICAL ERROR: Form action salah! Form akan diarahkan ke URL yang benar.');
+            alert('CRITICAL ERROR: Form action is wrong! The form will be redirected to the correct URL.');
             form.action = expectedAction;
         }
         
@@ -1292,13 +1295,13 @@
         const categoryId = document.getElementById('kategori_id').value;
         
         if (!galleryName) {
-            alert('Nama gallery harus diisi!');
+            alert('Gallery name is required!');
             document.getElementById('nama').focus();
             return;
         }
         
         if (!categoryId) {
-            alert('Kategori harus dipilih!');
+            alert('Category must be selected!');
             document.getElementById('kategori_id').focus();
             return;
         }
@@ -1336,7 +1339,7 @@
         if (!hasMethodPut) {
             console.error('CRITICAL ERROR: _method=PUT NOT FOUND in FormData!');
             console.error('This will cause DELETE instead of UPDATE!');
-            alert('CRITICAL ERROR: Form data tidak mengandung _method=PUT! Silakan refresh halaman dan coba lagi.');
+            alert('CRITICAL ERROR: Form data does not contain _method=PUT! Please refresh the page and try again.');
             updateBtn.innerHTML = originalText;
             updateBtn.disabled = false;
             return;
@@ -1360,13 +1363,13 @@
             
             // Validate file
             if (!file.type.startsWith('image/')) {
-                alert('Silakan pilih file gambar yang valid!');
+                alert('Please choose a valid image file!');
                 resetCoverInput();
                 return;
             }
             
             if (file.size > 30 * 1024 * 1024) {
-                alert('Ukuran file terlalu besar! Maksimal 30MB.');
+                alert('File size is too large! Maximum is 30MB.');
                 resetCoverInput();
                 return;
             }
@@ -1376,7 +1379,7 @@
             coverFileName.style.display = 'block';
             
             // Update label
-            coverLabel.innerHTML = '<i class="fas fa-check me-2"></i>Cover Dipilih';
+            coverLabel.innerHTML = '<i class="fas fa-check me-2"></i>Cover Selected';
             coverLabel.style.background = '#000';
             
             console.log('✅ New cover selected, remove flag reset to 0');
@@ -1410,9 +1413,9 @@
         coverFileName.style.display = 'none';
         document.getElementById('coverPreviewGrid').innerHTML = '';
         @if($gallery->cover_image)
-            coverLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Pilih Cover Image Lain';
+            coverLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Choose Another Cover Image';
         @else
-            coverLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Pilih Cover Image';
+            coverLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Choose Cover Image';
         @endif
         coverLabel.style.background = '#000';
     }
@@ -1453,7 +1456,7 @@
                 
                 if (file.type.startsWith('image/')) {
                     if (file.size > 30 * 1024 * 1024) {
-                        alert(`File ${file.name} terlalu besar! Maksimal 30MB.`);
+                        alert(`File ${file.name} is too large! Maximum is 30MB.`);
                         return;
                     }
                     
@@ -1671,7 +1674,7 @@
         fotosInput.value = '';
         fotosFileName.style.display = 'none';
         multiplePhotosPreview.innerHTML = '';
-        fotosLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Pilih Foto Baru';
+        fotosLabel.innerHTML = '<i class="fas fa-cloud-upload-alt me-2"></i>Choose New Photos';
         fotosLabel.style.background = '#000';
     }
 
@@ -1723,14 +1726,14 @@
             renderPhotos();
         } catch (error) {
             console.error('Error loading photos:', error);
-            alert('Gagal memuat foto: ' + error.message);
+            alert('Failed to load photos: ' + error.message);
             
             // Show error message in modal
             availablePhotosContainer.innerHTML = `
                 <div class="col-12">
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-triangle me-2"></i>
-                        Gagal memuat foto: ${error.message}
+                        Failed to load photos: ${error.message}
                     </div>
                 </div>
             `;
@@ -1885,7 +1888,7 @@
     // Confirm photo selection
     confirmPhotoSelection.addEventListener('click', function() {
         if (selectedPhotos.length === 0) {
-            alert('Pilih minimal satu foto!');
+            alert('Please select at least one photo!');
             return;
         }
         
@@ -1994,7 +1997,7 @@
             if (previewImg.src) {
                 fullscreenImg.src = previewImg.src;
             } else {
-                alert('Tidak ada gambar untuk ditampilkan!');
+                alert('No image available to display!');
                 return;
             }
         }
@@ -2173,7 +2176,7 @@
         const selectedPhotos = Array.from(select.selectedOptions).map(option => option.value);
         
         if (selectedPhotos.length === 0) {
-            alert('Pilih foto yang ingin ditambahkan terlebih dahulu!');
+            alert('Please select photos to add first!');
             return;
         }
 
@@ -2197,12 +2200,12 @@
             if (data.success) {
                 location.reload();
             } else {
-                alert('Gagal menambahkan foto: ' + (data.message || 'Unknown error'));
+                alert('Failed to add photos: ' + (data.message || 'Unknown error'));
             }
         })
         .catch(error => {
             console.error('Error:', error);
-            alert('Terjadi kesalahan saat menambahkan foto');
+            alert('An error occurred while adding photos');
         });
     }
 </script>

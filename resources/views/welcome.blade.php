@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>SMKN 4 Gallery - Digital Photo Gallery Platform</title>
+    <title>NoirVault - Digital Photo Gallery Platform</title>
     
     @php
         $sharedPhoto = null;
@@ -16,33 +16,33 @@
     @if($sharedPhoto)
         <!-- Open Graph Meta Tags for Social Media Preview -->
         <meta property="og:type" content="article">
-        <meta property="og:title" content="{{ $sharedPhoto->judul }} - SMKN 4 Gallery">
-        <meta property="og:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from SMKN 4 Gallery', 200) }}">
+        <meta property="og:title" content="{{ $sharedPhoto->judul }} - NoirVault">
+        <meta property="og:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from NoirVault', 200) }}">
         <meta property="og:image" content="{{ $sharedPhoto->image_url ?? asset('storage/' . $sharedPhoto->foto) }}">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta property="og:url" content="{{ url()->current() }}?photo={{ $sharedPhoto->id }}">
-        <meta property="og:site_name" content="SMKN 4 Gallery">
+        <meta property="og:site_name" content="NoirVault">
         
         <!-- Twitter Card Meta Tags -->
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{{ $sharedPhoto->judul }} - SMKN 4 Gallery">
-        <meta name="twitter:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from SMKN 4 Gallery', 200) }}">
+        <meta name="twitter:title" content="{{ $sharedPhoto->judul }} - NoirVault">
+        <meta name="twitter:description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from NoirVault', 200) }}">
         <meta name="twitter:image" content="{{ $sharedPhoto->image_url ?? asset('storage/' . $sharedPhoto->foto) }}">
         
         <!-- Additional Meta Tags -->
-        <meta name="description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from SMKN 4 Gallery', 160) }}">
+        <meta name="description" content="{{ Str::limit($sharedPhoto->deskripsi ?? 'Check out this amazing photo from NoirVault', 160) }}">
         <meta name="author" content="{{ $sharedPhoto->uploader_name }}">
         
-        <title>{{ $sharedPhoto->judul }} - SMKN 4 Gallery</title>
+        <title>{{ $sharedPhoto->judul }} - NoirVault</title>
     @else
         <!-- Default Meta Tags -->
         <meta property="og:type" content="website">
-        <meta property="og:title" content="SMKN 4 Gallery - Digital Photo Gallery Platform">
+        <meta property="og:title" content="NoirVault - Digital Photo Gallery Platform">
         <meta property="og:description" content="Discover and share precious moments in our digital gallery. Explore amazing photos and galleries from SMKN 4 community.">
         <meta property="og:image" content="{{ asset('images/og-default.jpg') }}">
         <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:site_name" content="SMKN 4 Gallery">
+        <meta property="og:site_name" content="NoirVault">
         
         <meta name="description" content="Discover and share precious moments in our digital gallery. Explore amazing photos and galleries from SMKN 4 community.">
     @endif
@@ -1179,7 +1179,7 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
                 <img src="{{ asset('images/logo_smkn4.png') }}" alt="SMKN 4 Logo" class="navbar-logo me-2">
-                SMKN 4 GALLERY
+                NoirVault
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -1273,7 +1273,7 @@
                 <div class="hero-logo-container">
                     <img src="{{ asset('images/logo_smkn4.png') }}" alt="SMKN 4 Logo" class="hero-logo">
                 </div>
-                <h1 class="hero-title" data-text="SMKN 4 GALLERY">SMKN 4 GALLERY</h1>
+                <h1 class="hero-title" data-text="NoirVault">NoirVault</h1>
                 <p class="hero-subtitle">Hi <span class="hero-username">{{ Auth::user()->nama ?? Auth::user()->username }}</span>, ready to capture amazing moments?</p>
                 <div class="hero-buttons">
                     <a href="{{ route('user.galleries') }}" class="btn btn-primary-custom">
@@ -1286,7 +1286,7 @@
                 <div class="hero-logo-container">
                     <img src="{{ asset('images/logo_smkn4.png') }}" alt="SMKN 4 Logo" class="hero-logo">
                 </div>
-                <h1 class="hero-title" data-text="SMKN 4 GALLERY">SMKN 4 GALLERY</h1>
+                <h1 class="hero-title" data-text="NoirVault">NoirVault</h1>
                 <p class="hero-subtitle">Discover and share precious moments</p>
                 <div class="hero-buttons">
                     <a href="{{ route('public.galleries') }}" class="btn btn-primary-custom">
@@ -6590,7 +6590,7 @@
                     <div class="col-lg-10">
                         <div class="about-content">
                             <h2 class="section-title text-start mb-4">ABOUT US</h2>
-                            <p class="about-text">SMKN 4 Gallery is a digital photo gallery platform specifically designed for SMKN 4 students and teachers. We provide the best solution to access, interact, and download school activity photos easily and securely from anywhere.</p>
+                            <p class="about-text">NoirVault is a digital photo gallery platform specifically designed for SMKN 4 students and teachers. We provide the best solution to access, interact, and download school activity photos easily and securely from anywhere.</p>
                             
                             <div class="about-features">
                                 <div class="about-feature-item">
@@ -6939,7 +6939,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8 text-center">
                     <h2 class="cta-title">JOIN OUR EXCLUSIVE COMMUNITY</h2>
-                    <p class="cta-subtitle">Become a member of SMKN 4 Gallery and unlock access to premium features, curated collections, and an elite digital experience designed for excellence.</p>
+                    <p class="cta-subtitle">Become a member of NoirVault and unlock access to premium features, curated collections, and an elite digital experience designed for excellence.</p>
                     <div class="cta-buttons">
                         <a href="{{ route('register') }}" class="btn-register-premium">
                             <span class="btn-bg-layer"></span>
@@ -7217,7 +7217,7 @@
         <div class="container">
             <div class="row g-4 mb-5">
                 <div class="col-lg-4 mb-4 mb-lg-0">
-                    <h4 class="footer-brand">SMKN 4 GALLERY</h4>
+                    <h4 class="footer-brand">NoirVault</h4>
                     <p class="footer-desc">The best digital photo gallery platform to share your precious moments with elegant design and guaranteed security.</p>
                     <div class="social-links">
                         <a href="https://www.tiktok.com/@smkn4kotabogor" class="social-link"><i class="fab fa-tiktok
@@ -7259,7 +7259,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; {{ date('Y') }} SMKN 4 Gallery. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} NoirVault. All rights reserved.</p>
                 <div class="footer-bottom-links">
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms & Conditions</a>

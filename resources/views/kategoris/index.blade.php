@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Daftar Kategori')
+@section('title', 'Category List')
 
-@section('page-title', 'Daftar Kategori')
+@section('page-title', 'Category List')
 
 @section('content')
         @if(session('success'))
@@ -18,11 +18,11 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <h3 class="mb-0">
                         <i class="fas fa-tags me-2"></i>
-                        Daftar Kategori
+                        Category List
                     </h3>
-                    <a href="{{ route('kategoris.create') }}" class="btn btn-light">
+                    <a href="{{ route('kategoris.create') }}" class="btn btn-add-deepsky">
                         <i class="fas fa-plus me-2"></i>
-                        Tambah Kategori
+                        Add Category
                     </a>
                 </div>
             </div>
@@ -33,11 +33,11 @@
                             <thead class="table-dark">
                                 <tr>
                                     <th>No</th>
-                                    <th>Nama Kategori</th>
-                                    <th>Deskripsi</th>
-                                    <th>Jumlah Foto</th>
-                                    <th>Tanggal Dibuat</th>
-                                    <th>Aksi</th>
+                                    <th>Category Name</th>
+                                    <th>Description</th>
+                                    <th>Photo Count</th>
+                                    <th>Created At</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -51,12 +51,12 @@
                                             @if($kategori->deskripsi)
                                                 {{ Str::limit($kategori->deskripsi, 50) }}
                                             @else
-                                                <span class="text-muted">Tidak ada deskripsi</span>
+                                                <span class="text-muted">No description</span>
                                             @endif
                                         </td>
                                         <td>
                                             <span class="badge bg-info">
-                                                {{ $kategori->fotos->count() }} foto
+                                                {{ $kategori->fotos->count() }} photos
                                             </span>
                                         </td>
                                         <td>
@@ -64,24 +64,24 @@
                                         </td>
                                         <td>
                                             <a href="{{ route('kategoris.show', $kategori->id) }}" 
-                                               class="btn btn-sm btn-info btn-action" 
-                                               title="Lihat Detail">
+                                               class="btn btn-sm btn-view-cyan btn-action" 
+                                               title="View Details">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                             <a href="{{ route('kategoris.edit', $kategori->id) }}" 
-                                               class="btn btn-sm btn-warning btn-action" 
+                                               class="btn btn-sm btn-edit-aqua btn-action" 
                                                title="Edit">
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <form action="{{ route('kategoris.destroy', $kategori->id) }}" 
                                                   method="POST" 
                                                   class="d-inline"
-                                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori ini?')">
+                                                  onsubmit="return confirm('Are you sure you want to delete this category?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" 
-                                                        class="btn btn-sm btn-danger btn-action" 
-                                                        title="Hapus">
+                                                        class="btn btn-sm btn-delete-red btn-action" 
+                                                        title="Delete">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
@@ -94,15 +94,15 @@
                 @else
                     <div class="text-center py-5">
                         <i class="fas fa-tags fa-3x text-muted mb-3"></i>
-                        <h5 class="text-muted">Belum ada kategori</h5>
-                        <p class="text-muted">Mulai dengan menambahkan kategori pertama Anda</p>
-                        <a href="{{ route('kategoris.create') }}" class="btn btn-primary">
+                        <h5 class="text-muted">No categories yet</h5>
+                        <p class="text-muted">Start by adding your first category</p>
+                        <a href="{{ route('kategoris.create') }}" class="btn btn-add-deepsky">
                             <i class="fas fa-plus me-2"></i>
-                            Tambah Kategori Pertama
+                            Add First Category
                         </a>
                     </div>
                 @endif
             </div>
         </div>
 
-@endsection 
+@endsection
